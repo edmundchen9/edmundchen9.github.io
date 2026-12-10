@@ -1,0 +1,160 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import WorkRow from '../components/WorkRow.astro';
+import ExperienceList from '../components/ExperienceList.astro';
+import Media from '../components/Media.astro';
+import { experience } from '../data/experience';
+import { site } from '../lib/site';
+
+const featured = (await getCollection('work'))
+  .filter((entry) => entry.data.featured)
+  .sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout isHome>
+  <section class="hero wrap">
+    <p class="caption hero__eyebrow">
+      {site.tagline} &middot; {site.location}
+    </p>
+    <h1>Designing for users of every cultural and technical background.</h1>
+    <p class="lede">
+      I'm a first-generation UVA graduate. My parents aren't fluent in English and struggle with
+      technology, so I grew up guiding them through software and webpages. That's what drew me to
+      design with accessibility in mind, so what I build works equitably for everyone.
+    </p>
+    <p class="hero__actions">
+      <a class="button button--solid" href="#work">See the work</a>
+      <a class="link-arrow" href="/about/">About me</a>
+    </p>
+  </section>
+
+  <section class="section wrap" id="work" aria-labelledby="work-h">
+    <div class="section-head">
+      <h2 id="work-h">Selected work</h2>
+      <a class="link-arrow" href="/work/">All case studies</a>
+    </div>
+    <ol class="work-list">
+      {featured.map((entry, i) => <WorkRow entry={entry} index={i} />)}
+    </ol>
+  </section>
+
+  <section class="section wrap" aria-labelledby="exp-h">
+    <div class="section-head">
+      <h2 id="exp-h">Experience</h2>
+      <a class="link-arrow" href="/resume/">Resume</a>
+    </div>
+    <ExperienceList items={experience} />
+  </section>
+
+  <section class="section wrap beyond" aria-labelledby="beyond-h">
+    <div class="beyond__intro">
+      <p class="caption">Beyond the work</p>
+      <h2 id="beyond-h">Behind the camera, and in front of it.</h2>
+      <p>
+        Outside of product work I shoot photography and model. Both portfolios live here now, in
+        their own corners of the site.
+      </p>
+    </div>
+
+    <ul class="beyond__tiles">
+      <li class="reveal">
+        <a href="/photography/">
+          <Media src="home/photography.jpg" alt="" label="Photography" ratio="4 / 5" tone={2} sizes="(min-width: 54rem) 400px, 50vw" />
+          <span class="beyond__label">Photography</span>
+          <span class="caption">Japan, Charlottesville and the in-between</span>
+        </a>
+      </li>
+      <li class="reveal">
+        <a href="/fashion/">
+          <Media src="home/fashion.jpg" alt="" label="Fashion" ratio="4 / 5" tone={1} sizes="(min-width: 54rem) 400px, 50vw" />
+          <span class="beyond__label">Fashion</span>
+          <span class="caption">Editorial and commercial modelling</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding-block: clamp(3rem, 9vw, 7.5rem) clamp(2.5rem, 6vw, 5rem);
+  }
+  .hero__eyebrow {
+    margin-bottom: 1.25rem;
+  }
+  .hero h1 {
+    max-width: 13em;
+  }
+  .hero .lede {
+    margin-top: clamp(1.5rem, 3vw, 2.25rem);
+  }
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem 2rem;
+    margin-top: clamp(1.75rem, 4vw, 2.75rem);
+  }
+
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.75rem 2rem;
+    margin-bottom: clamp(1.25rem, 3vw, 2rem);
+  }
+
+  .work-list {
+    padding: 0;
+  }
+
+  .beyond {
+    display: grid;
+    gap: clamp(2rem, 5vw, 3.5rem);
+  }
+  .beyond__intro {
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+    max-width: 28rem;
+  }
+  .beyond__intro p:last-child {
+    color: var(--ink-soft);
+  }
+  .beyond__tiles {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(0.75rem, 2vw, 1.5rem);
+  }
+  .beyond__tiles a {
+    display: grid;
+    gap: 0.35rem;
+    text-decoration: none;
+  }
+  .beyond__tiles a:hover {
+    color: inherit;
+  }
+  .beyond__tiles a > :first-child {
+    margin-bottom: 0.4rem;
+  }
+  .beyond__label {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: var(--step-1);
+    line-height: 1.2;
+  }
+  .beyond__tiles a:hover .beyond__label {
+    color: var(--accent);
+  }
+
+  @media (min-width: 54rem) {
+    .beyond {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+      align-items: end;
+    }
+  }
+</style>

@@ -1,0 +1,118 @@
+---
+import PageHeader from './PageHeader.astro';
+import Gallery from './Gallery.astro';
+import type { GalleryEntry, Plate } from '../lib/gallery';
+
+interface Props {
+  entry: GalleryEntry;
+  plates: Plate[];
+  folio: string;
+  position: number;
+  total: number;
+  prev?: { href: string; title: string };
+  next?: { href: string; title: string };
+  backHref: string;
+  backLabel: string;
+  columns?: 2 | 3;
+}
+
+const { entry, plates, folio, position, total, prev, next, backHref, backLabel, columns = 2 } = Astro.props;
+const { title, description, location, date, camera, lens, software } = entry.data;
+
+const meta = [
+  { label: 'Location', value: location },
+  { label: 'Date', value: date },
+  { label: 'Camera', value: camera },
+  { label: 'Lens', value: lens },
+  { label: 'Software', value: software },
+].filter((item) => item.value) as { label: string; value: string }[];
+---
+
+<PageHeader title={title} folio={folio} folioRight={`${String(position).padStart(2, '0')} / ${String(total).padStart(2, '0')}`}>
+  {description}
+</PageHeader>
+
+<div class="wrap">
+  {
+    meta.length > 0 && (
+      <dl class="meta">
+        {meta.map((item) => (
+          <div>
+            <dt class="caption">{item.label}</dt>
+            <dd>{item.value}</dd>
+          </div>
+        ))}
+      </dl>
+    )
+  }
+
+  <Gallery plates={plates} columns={columns} title={title} />
+
+  <nav class="pager" aria-label={`More from ${backLabel}`}>
+    {
+      prev ? (
+        <a href={prev.href} rel="prev">
+          <span class="caption">Previous</span>
+          <span class="pager__title">{prev.title}</span>
+        </a>
+      ) : (
+        <span />
+      )
+    }
+    {
+      next ? (
+        <a href={next.href} rel="next" class="pager__next">
+          <span class="caption">Next</span>
+          <span class="pager__title">{next.title}</span>
+        </a>
+      ) : (
+        <a href={backHref} class="pager__next">
+          <span class="caption">Back to</span>
+          <span class="pager__title">{backLabel}</span>
+        </a>
+      )
+    }
+  </nav>
+</div>
+
+<style>
+  .meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    gap: 1.25rem 2rem;
+    margin: 0 0 clamp(2rem, 5vw, 3.5rem);
+    padding-block: 1.25rem;
+    border-block: 1px solid var(--rule);
+  }
+  .meta dt {
+    margin-bottom: 0.25rem;
+  }
+  .meta dd {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+
+  .pager {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: clamp(2.5rem, 6vw, 4.5rem);
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule);
+  }
+  .pager a {
+    display: grid;
+    gap: 0.25rem;
+    text-decoration: none;
+  }
+  .pager__next {
+    text-align: right;
+    grid-column: 2;
+  }
+  .pager__title {
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+    line-height: 1.2;
+  }
+</style>

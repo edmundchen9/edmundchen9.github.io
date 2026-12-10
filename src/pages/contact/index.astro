@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { site } from '../../lib/site';
+
+const elsewhere = [
+  { label: 'LinkedIn', href: site.social.linkedin, handle: 'in/edmundchen9' },
+  { label: 'GitHub', href: site.social.github, handle: 'edmundchen9' },
+  { label: 'Instagram', href: site.social.instagram, handle: '@styl_eddy' },
+  { label: 'TikTok', href: site.social.tiktok, handle: '@styl_eddy' },
+];
+---
+
+<BaseLayout title="Contact" description="Get in touch with Edmund Chen about design, development or modeling work.">
+  <PageHeader title="Contact" folio="Get in touch">
+    For design and development inquiries, email is best. For modeling or photography work, mention that in the subject line.
+  </PageHeader>
+
+  <section class="wrap contact">
+    <div>
+      <p class="caption">Email</p>
+      <a class="contact__email" href={`mailto:${site.email}`}>{site.email}</a>
+      <p class="contact__copy">
+        <button class="button" type="button" data-copy={site.email}>Copy email</button>
+      </p>
+    </div>
+
+    <div>
+      <p class="caption">Elsewhere</p>
+      <ul class="contact__links">
+        {
+          elsewhere.map((link) => (
+            <li>
+              <a href={link.href} target="_blank" rel="me noopener">
+                <span>{link.label}</span>
+                <span class="caption">{link.handle}</span>
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a href={site.resume}>
+            <span>Resume</span>
+            <span class="caption">PDF</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact {
+    display: grid;
+    gap: clamp(2.5rem, 6vw, 4rem);
+  }
+  .contact__email {
+    display: inline-block;
+    margin-top: 0.5rem;
+    font-family: var(--font-serif);
+    font-size: clamp(1.15rem, 0.5rem + 3.3vw, 2.5rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    text-decoration-color: var(--accent);
+    overflow-wrap: anywhere;
+  }
+  .contact__copy {
+    margin-top: 1.5rem;
+  }
+  .contact__links {
+    list-style: none;
+    padding: 0;
+    margin-top: 0.75rem;
+  }
+  .contact__links a {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding-block: 0.85rem;
+    border-top: 1px solid var(--rule);
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+    text-decoration: none;
+  }
+  .contact__links li:last-child a {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  @media (min-width: 54rem) {
+    .contact {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: start;
+    }
+  }
+</style>

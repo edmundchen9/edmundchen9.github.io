@@ -1,0 +1,30 @@
+{
+  "title": "Muji Navy Blue Jinbei",
+  "order": 4,
+  "group": "styled-japan",
+  "description": "Muji jinbei in Nara, Japan.",
+  "location": "Nara, Japan",
+  "date": "June 15, 2024",
+  "plates": [
+    {
+      "ratio": "4 / 5"
+    },
+    {
+      "ratio": "4 / 5"
+    },
+    {
+      "ratio": "3 / 4"
+    },
+    {
+      "ratio": "4 / 5"
+    },
+    {
+      "ratio": "3 / 4"
+    },
+    {
+      "ratio": "4 / 5"
+    }
+  ],
+  "camera": "FujiFilm X100VI",
+  "software": "Lightroom and Illustrator"
+}

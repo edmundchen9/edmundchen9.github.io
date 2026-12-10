@@ -1,0 +1,138 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Media from '../../components/Media.astro';
+import { getCover, metaLine } from '../../lib/gallery';
+import { site } from '../../lib/site';
+
+const series = (await getCollection('photography')).sort((a, b) => a.data.order - b.data.order);
+const covers = await Promise.all(series.map((entry) => getCover('photography', entry)));
+---
+
+<BaseLayout
+  title="Photography"
+  description="Photography by Edmund Chen: travel in Japan, everyday life, and student years at the University of Virginia."
+>
+  <PageHeader title="Photography" folio="Selected series" folioRight={`${series.length} series`}>
+    Travel, everyday life and the places in between, mostly on a FujiFilm X100VI.
+  </PageHeader>
+
+  <section class="wrap" aria-label="Photography series">
+    <ol class="series">
+      {
+        series.map((entry, i) => (
+          <li class="series__item reveal">
+            <a href={`/photography/${entry.id}/`}>
+              <span class="series__media">
+                <Media
+                  image={covers[i]}
+                  alt=""
+                  label={entry.data.title}
+                  ratio="3 / 2"
+                  tone={i}
+                  sizes="(min-width: 54rem) 760px, 100vw"
+                  loading={i === 0 ? 'eager' : 'lazy'}
+                />
+              </span>
+              <span class="series__text">
+                <span class="caption">{String(i + 1).padStart(2, '0')}</span>
+                <span class="series__title">{entry.data.title}</span>
+                <span class="caption">{metaLine(entry)}</span>
+                {entry.data.description && <span class="series__desc">{entry.data.description}</span>}
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="wrap about rule-top" aria-labelledby="about-photo">
+    <h2 id="about-photo" class="caption">About the photography</h2>
+    <div class="prose">
+      <p>
+        I started photographing in 2021 and have shot most of what's here on a FujiFilm X100VI,
+        a small fixed-lens camera that goes everywhere with me. Everything is edited in Lightroom.
+      </p>
+      <p>
+        Interested in working together? <a href={`mailto:${site.email}`}>Get in touch</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .series {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: clamp(2.5rem, 7vw, 5.5rem);
+  }
+  .series__item a {
+    display: grid;
+    gap: 1rem;
+    text-decoration: none;
+  }
+  .series__item a:hover {
+    color: inherit;
+  }
+  .series__media {
+    display: block;
+    overflow: hidden;
+  }
+  .series__media :global(img),
+  .series__media :global(.placeholder) {
+    transition: transform 0.7s ease;
+  }
+  .series__item a:hover .series__media :global(img),
+  .series__item a:hover .series__media :global(.placeholder) {
+    transform: scale(1.015);
+  }
+  .series__text {
+    display: grid;
+    gap: 0.4rem;
+    align-content: start;
+  }
+  .series__title {
+    font-family: var(--font-serif);
+    font-size: var(--step-3);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+  .series__item a:hover .series__title {
+    color: var(--accent);
+  }
+  .series__desc {
+    max-width: 30em;
+    color: var(--ink-soft);
+    margin-top: 0.35rem;
+  }
+
+  @media (min-width: 54rem) {
+    .series__item a {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+      gap: clamp(2rem, 5vw, 4rem);
+      align-items: end;
+    }
+    /* Alternate sides, like facing pages in a book. */
+    .series__item:nth-child(even) a {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    }
+    .series__item:nth-child(even) .series__media {
+      order: 2;
+    }
+  }
+
+  .about {
+    display: grid;
+    gap: 1rem;
+    padding-block: 1.75rem clamp(1rem, 3vw, 2rem);
+    margin-top: clamp(3rem, 7vw, 5.5rem);
+  }
+  @media (min-width: 54rem) {
+    .about {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    }
+  }
+</style>

@@ -1,0 +1,20 @@
+{
+  "title": "Magazine Stand",
+  "order": 11,
+  "group": "magazine",
+  "description": "Personal favourite featured zines.",
+  "plates": [
+    {
+      "ratio": "3 / 4"
+    },
+    {
+      "ratio": "3 / 4"
+    },
+    {
+      "ratio": "3 / 4"
+    },
+    {
+      "ratio": "3 / 4"
+    }
+  ]
+}

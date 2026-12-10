@@ -1,0 +1,28 @@
+{
+  "title": "On the Move",
+  "order": 4,
+  "description": "Biking, driving, walking.",
+  "location": "Japan",
+  "date": "June 22, 2024",
+  "camera": "FujiFilm X100VI",
+  "plates": [
+    {
+      "ratio": "3 / 2"
+    },
+    {
+      "ratio": "2 / 3"
+    },
+    {
+      "ratio": "3 / 2"
+    },
+    {
+      "ratio": "3 / 2"
+    },
+    {
+      "ratio": "2 / 3"
+    },
+    {
+      "ratio": "3 / 2"
+    }
+  ]
+}

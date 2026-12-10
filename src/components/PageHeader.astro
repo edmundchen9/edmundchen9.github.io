@@ -1,0 +1,24 @@
+---
+interface Props {
+  title: string;
+  /** Small label at the top left, like a running head. */
+  folio?: string;
+  /** Small label at the top right. */
+  folioRight?: string;
+  tag?: 'h1' | 'p';
+}
+const { title, folio, folioRight } = Astro.props;
+---
+
+<header class="page-header wrap">
+  {
+    (folio || folioRight) && (
+      <div class="page-header__folio caption">
+        <span>{folio}</span>
+        <span>{folioRight}</span>
+      </div>
+    )
+  }
+  <h1>{title}</h1>
+  {Astro.slots.has('default') && <p class="lede"><slot /></p>}
+</header>

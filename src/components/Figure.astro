@@ -1,0 +1,36 @@
+---
+import Media from './Media.astro';
+
+interface Props {
+  src?: string;
+  alt?: string;
+  caption?: string;
+  /** What the image is; used for the placeholder until the real file exists. */
+  label?: string;
+  ratio?: string;
+  /** Let the figure break out of the text column. */
+  wide?: boolean;
+  tone?: number;
+}
+
+const { src, alt, caption, label = 'Screens', ratio = '16 / 10', wide = true, tone = 0 } = Astro.props;
+---
+
+<figure class:list={['figure', { 'figure--wide': wide }]}>
+  <Media src={src} alt={alt} label={label} ratio={ratio} tone={tone} sizes="(min-width: 78rem) 1100px, 100vw" />
+  {caption && <figcaption class="caption">{caption}</figcaption>}
+</figure>
+
+<style>
+  .figure {
+    margin-block: clamp(1.75rem, 4vw, 3rem);
+  }
+  /* Case-study bodies are a grid; wide figures span past the text column. */
+  .figure--wide {
+    grid-column: wide;
+  }
+  .figure figcaption {
+    margin-top: 0.6rem;
+    max-width: var(--measure);
+  }
+</style>

@@ -1,0 +1,106 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import SeriesCard from '../../components/SeriesCard.astro';
+import { fashionGroups, getCover } from '../../lib/gallery';
+import { site } from '../../lib/site';
+
+const all = (await getCollection('fashion')).sort((a, b) => a.data.order - b.data.order);
+const covers = new Map(await Promise.all(all.map(async (e) => [e.id, await getCover('fashion', e)] as const)));
+
+const groups = fashionGroups
+  .map((group) => ({ ...group, entries: all.filter((e) => e.data.group === group.id) }))
+  .filter((group) => group.entries.length);
+
+let counter = 0;
+---
+
+<BaseLayout
+  title="Fashion"
+  description="Fashion work by Edmund Chen: commercial and print modeling, editorial travel stories and the StylEd series shot across Japan."
+>
+  <PageHeader title="Fashion" folio="Editorial and commercial" folioRight="Model and editor">
+    Commercial and print model, signed with Powerhouse Agency in New York. I also shoot and edit my own editorials.
+  </PageHeader>
+
+  <div class="wrap bio">
+    <p class="prose">
+      I love showing off apparel and other products, and I bring good energy to every shoot. Whether
+      it's the latest trends or timeless classics, I want to represent them with confidence and
+      authenticity. I'm looking for lasting working relationships and opportunities that push me
+      out of my comfort zone.
+    </p>
+    <p class="bio__links">
+      <a class="link-arrow" href={`mailto:${site.email}`}>Book or enquire</a>
+      <a class="link-arrow" href={site.social.instagram} target="_blank" rel="noopener">Instagram</a>
+      <a class="link-arrow" href={site.social.tiktok} target="_blank" rel="noopener">TikTok</a>
+    </p>
+  </div>
+
+  {
+    groups.map((group) => (
+      <section class="wrap group rule-top" aria-labelledby={`g-${group.id}`}>
+        <header class="group__head">
+          <h2 id={`g-${group.id}`}>{group.title}</h2>
+          {group.intro && <p class="group__intro">{group.intro}</p>}
+        </header>
+        <ul class="group__grid">
+          {group.entries.map((entry) => (
+            <li class="reveal">
+              <SeriesCard entry={entry} href={`/fashion/${entry.id}/`} cover={covers.get(entry.id)} index={counter++} />
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</BaseLayout>
+
+<style>
+  .bio {
+    display: grid;
+    gap: 1.5rem;
+    padding-bottom: clamp(2rem, 5vw, 3.5rem);
+  }
+  .bio__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2rem;
+  }
+
+  .group {
+    display: grid;
+    gap: clamp(1.25rem, 3vw, 2rem);
+    padding-block: 1.75rem clamp(2.5rem, 6vw, 4.5rem);
+  }
+  .group__head {
+    display: grid;
+    gap: 0.5rem;
+    align-content: start;
+  }
+  .group__head h2 {
+    font-style: italic;
+  }
+  .group__intro {
+    color: var(--ink-soft);
+    max-width: 28em;
+  }
+  .group__grid {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.5rem, 4vw, 2.5rem) clamp(0.75rem, 2vw, 1.5rem);
+  }
+
+  @media (min-width: 54rem) {
+    .group {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+      gap: clamp(2rem, 5vw, 4rem);
+    }
+    .group__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

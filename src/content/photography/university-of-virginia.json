@@ -1,0 +1,29 @@
+{
+  "title": "University of Virginia",
+  "order": 1,
+  "description": "Photos during my time at UVA.",
+  "location": "Charlottesville, VA",
+  "date": "May 14, 2024",
+  "camera": "FujiFilm X100VI",
+  "lens": "FujiFilm 23mm",
+  "plates": [
+    {
+      "ratio": "3 / 2"
+    },
+    {
+      "ratio": "2 / 3"
+    },
+    {
+      "ratio": "3 / 2"
+    },
+    {
+      "ratio": "3 / 2"
+    },
+    {
+      "ratio": "2 / 3"
+    },
+    {
+      "ratio": "3 / 2"
+    }
+  ]
+}

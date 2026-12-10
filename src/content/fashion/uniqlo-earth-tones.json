@@ -1,0 +1,30 @@
+{
+  "title": "UNIQLO Earth Tones",
+  "order": 9,
+  "group": "styled-japan",
+  "description": "UNIQLO earth tones, backlit in the streets of Kiyomizu-dera.",
+  "location": "Kiyomizu-dera, Kyoto, Japan",
+  "date": "June 16, 2024",
+  "plates": [
+    {
+      "ratio": "4 / 5"
+    },
+    {
+      "ratio": "4 / 5"
+    },
+    {
+      "ratio": "3 / 4"
+    },
+    {
+      "ratio": "4 / 5"
+    },
+    {
+      "ratio": "3 / 4"
+    },
+    {
+      "ratio": "4 / 5"
+    }
+  ],
+  "camera": "FujiFilm X100VI",
+  "software": "Lightroom and Illustrator"
+}

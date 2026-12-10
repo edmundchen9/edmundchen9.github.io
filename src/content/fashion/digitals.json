@@ -1,0 +1,22 @@
+{
+  "title": "Digitals",
+  "order": 13,
+  "group": "modeling",
+  "description": "Aspiring commercial and catalog model.",
+  "location": "Washington, D.C.",
+  "plates": [
+    {
+      "ratio": "3 / 4",
+      "caption": "No smile"
+    },
+    {
+      "ratio": "3 / 4"
+    },
+    {
+      "ratio": "3 / 4"
+    },
+    {
+      "ratio": "3 / 4"
+    }
+  ]
+}

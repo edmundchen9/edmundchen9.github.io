@@ -1,0 +1,131 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import ExperienceList from '../../components/ExperienceList.astro';
+import { experience } from '../../data/experience';
+import { site } from '../../lib/site';
+
+const skills = [
+  {
+    title: 'UX design',
+    tagline: 'Modernized and accessible',
+    body: 'With over three years of experience in UX design, I focus on human-centered design to create satisfying, error-tolerant interfaces for users of every technical and cultural background.',
+  },
+  {
+    title: 'Graphic design',
+    tagline: 'Creativity and execution',
+    body: 'With over five years of experience, I\u2019m skilled in Photoshop and Illustrator for graphic design, and I use Lightroom, Audition and Premiere to produce polished videos and photos.',
+  },
+  {
+    title: 'Code',
+    tagline: 'Bridging design and engineering',
+    body: 'With a Computer Science degree from UVA, I work in C++, Java and Python, and with frameworks like Django and React. It lets me close the knowledge gap with developers when I propose design changes.',
+  },
+];
+
+const tools = [
+  { group: 'Languages and frameworks', items: ['Python', 'Java', 'C++', 'JavaScript', 'HTML and CSS', 'Django', 'React'] },
+  { group: 'Design and research', items: ['Figma', 'Adobe XD', 'Whimsical', 'Canva'] },
+  { group: 'Adobe Creative Cloud', items: ['Photoshop', 'Illustrator', 'Lightroom', 'Premiere', 'Audition'] },
+  { group: 'Workflow', items: ['Git', 'Visual Studio Code'] },
+];
+---
+
+<BaseLayout
+  title="Resume"
+  description="Experience, skills and tools: Edmund Chen, product designer and full-stack developer."
+>
+  <PageHeader title="Resume" folio="Experience and skills">
+    UX design, graphic design and code, from first internships to full-stack work.
+  </PageHeader>
+
+  <div class="wrap">
+    <p class="download">
+      <a class="button button--solid" href={site.resume} download>Download PDF</a>
+    </p>
+  </div>
+
+  <section class="section wrap" aria-labelledby="exp-h">
+    <h2 id="exp-h" class="block-title">Experience</h2>
+    <ExperienceList items={experience} />
+  </section>
+
+  <section class="section wrap" aria-labelledby="skills-h">
+    <h2 id="skills-h" class="block-title">Skills</h2>
+    <div class="skills">
+      {
+        skills.map((skill) => (
+          <article class="skill">
+            <h3>{skill.title}</h3>
+            <p class="caption">{skill.tagline}</p>
+            <p>{skill.body}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="tools-h">
+    <h2 id="tools-h" class="block-title">Tools</h2>
+    <dl class="tools">
+      {
+        tools.map((group) => (
+          <div>
+            <dt class="caption">{group.group}</dt>
+            <dd>{group.items.join(', ')}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+</BaseLayout>
+
+<style>
+  .download {
+    margin-top: -1rem;
+  }
+  .block-title {
+    font-size: var(--step-2);
+    margin-bottom: clamp(1.25rem, 3vw, 2rem);
+  }
+
+  .skills {
+    display: grid;
+    gap: 2.5rem;
+  }
+  .skill {
+    display: grid;
+    gap: 0.6rem;
+    align-content: start;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
+  }
+  .skill .caption {
+    margin-bottom: 0.4rem;
+  }
+
+  .tools {
+    margin: 0;
+    display: grid;
+    gap: 1.5rem 3rem;
+  }
+  .tools dt {
+    margin-bottom: 0.25rem;
+  }
+  .tools dd {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+    line-height: 1.35;
+  }
+
+  @media (min-width: 54rem) {
+    .skills {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 3rem;
+    }
+    .tools {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

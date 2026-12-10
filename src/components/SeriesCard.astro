@@ -1,0 +1,67 @@
+---
+import Media from './Media.astro';
+import type { GalleryEntry } from '../lib/gallery';
+import { metaLine } from '../lib/gallery';
+
+interface Props {
+  entry: GalleryEntry;
+  href: string;
+  cover?: ImageMetadata;
+  ratio?: string;
+  index?: number;
+  sizes?: string;
+}
+import type { ImageMetadata } from 'astro';
+
+const { entry, href, cover, ratio = '4 / 5', index = 0, sizes = '(min-width: 54rem) 380px, 50vw' } = Astro.props;
+const firstRatio = entry.data.plates[0]?.ratio ?? ratio;
+---
+
+<a class="card" href={href}>
+  <Media image={cover} alt="" label={entry.data.title} ratio={cover ? ratio : firstRatio} tone={index} sizes={sizes} />
+  <span class="card__title">{entry.data.title}</span>
+  <span class="card__meta caption">{metaLine(entry) || '\u00a0'}</span>
+</a>
+
+<style>
+  .card {
+    display: grid;
+    gap: 0.3rem;
+    text-decoration: none;
+    align-content: start;
+  }
+  .card:hover {
+    color: inherit;
+  }
+  .card > :first-child {
+    margin-bottom: 0.5rem;
+    overflow: hidden;
+  }
+  .card :global(img),
+  .card :global(.placeholder) {
+    transition: transform 0.6s ease;
+  }
+  .card:hover :global(img),
+  .card:hover :global(.placeholder) {
+    transform: scale(1.02);
+  }
+  .card__title {
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+    line-height: 1.2;
+  }
+  .card:hover .card__title {
+    color: var(--accent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card :global(img),
+    .card :global(.placeholder) {
+      transition: none;
+    }
+    .card:hover :global(img),
+    .card:hover :global(.placeholder) {
+      transform: none;
+    }
+  }
+</style>

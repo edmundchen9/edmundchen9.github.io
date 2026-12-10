@@ -1,0 +1,30 @@
+{
+  "title": "Lost in Japan",
+  "order": 2,
+  "group": "editorials",
+  "description": "Japan is best known for the balance between modernization and tradition. Nothing beats modeling in seven amazing cities, each with its own personality and standout landmarks.",
+  "location": "Japan",
+  "date": "June 22, 2024",
+  "camera": "FujiFilm X100VI",
+  "software": "Illustrator and Photoshop",
+  "plates": [
+    {
+      "ratio": "4 / 5"
+    },
+    {
+      "ratio": "4 / 5"
+    },
+    {
+      "ratio": "3 / 4"
+    },
+    {
+      "ratio": "4 / 5"
+    },
+    {
+      "ratio": "3 / 4"
+    },
+    {
+      "ratio": "4 / 5"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "title": "UNIQLO Blue and White",
+  "order": 7,
+  "group": "styled-japan",
+  "description": "UNIQLO blue and white, featuring Steteco shorts at the Philosopher's Path in Kyoto.",
+  "location": "Philosopher's Path, Kyoto, Japan",
+  "date": "June 18, 2024",
+  "plates": [
+    {
+      "ratio": "4 / 5"
+    },
+    {
+      "ratio": "4 / 5"
+    },
+    {
+      "ratio": "3 / 4"
+    },
+    {
+      "ratio": "4 / 5"
+    },
+    {
+      "ratio": "3 / 4"
+    },
+    {
+      "ratio": "4 / 5"
+    }
+  ],
+  "camera": "FujiFilm X100VI",
+  "software": "Lightroom and Illustrator"
+}

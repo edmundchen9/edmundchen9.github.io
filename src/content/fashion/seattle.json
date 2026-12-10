@@ -1,0 +1,31 @@
+{
+  "title": "Seattle: The Emerald City",
+  "order": 3,
+  "group": "editorials",
+  "description": "Exploring the hikes and scenery of Seattle, alongside a few outfits of the day.",
+  "location": "Seattle, WA",
+  "date": "September 26–30",
+  "camera": "FujiFilm X100VI",
+  "software": "Lightroom and Illustrator",
+  "plates": [
+    {
+      "ratio": "4 / 5"
+    },
+    {
+      "ratio": "4 / 5"
+    },
+    {
+      "ratio": "3 / 4"
+    },
+    {
+      "ratio": "4 / 5"
+    },
+    {
+      "ratio": "3 / 4"
+    },
+    {
+      "ratio": "4 / 5"
+    }
+  ],
+  "todo": "Framer listed 'Sept 26-30' with no year. Add the year."
+}

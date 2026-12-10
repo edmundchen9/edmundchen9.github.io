@@ -1,0 +1,223 @@
+---
+import { primaryNav, secondaryNav, site } from '../lib/site';
+
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => path === href || path.startsWith(href);
+---
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="site-header__name" href="/" aria-label={`${site.name}, home`}>
+      Edmund Chen
+    </a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="site-nav"
+      data-menu-toggle
+    >
+      <span data-menu-label>Menu</span>
+    </button>
+
+    <nav class="site-nav" id="site-nav" aria-label="Main" data-site-nav>
+      <ul class="site-nav__list site-nav__list--primary">
+        {
+          primaryNav.map((item) => (
+            <li>
+              <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <ul class="site-nav__list site-nav__list--secondary" aria-label="Creative work">
+        {
+          secondaryNav.map((item) => (
+            <li>
+              <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch colour theme">
+        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+          <circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
+          <path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"></path>
+        </svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    height: var(--header-h);
+    background: color-mix(in srgb, var(--paper) 94%, transparent);
+    border-bottom: 1px solid var(--rule);
+    backdrop-filter: blur(6px);
+  }
+
+  .site-header__inner {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .site-header__name {
+    font-family: var(--font-serif);
+    font-size: 1.375rem;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .site-header__name:hover {
+    color: inherit;
+  }
+
+  .site-nav {
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+  }
+
+  .site-nav__list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  .site-nav a {
+    display: inline-block;
+    padding-block: 0.35rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+  }
+  .site-nav a:hover {
+    color: var(--accent);
+  }
+  .site-nav a[aria-current='page'] {
+    border-bottom-color: currentColor;
+  }
+
+  /* The creative work: same size, different voice, separated by a rule. */
+  .site-nav__list--secondary {
+    position: relative;
+    padding-left: 1.75rem;
+  }
+  .site-nav__list--secondary::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    height: 1.1rem;
+    border-left: 1px solid var(--rule);
+    transform: translateY(-50%);
+  }
+  .site-nav__list--secondary a {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.0625rem;
+    color: var(--ink-soft);
+  }
+  .site-nav__list--secondary a[aria-current='page'] {
+    color: var(--ink);
+  }
+
+  .theme-toggle,
+  .menu-toggle {
+    background: none;
+    border: 0;
+    cursor: pointer;
+    padding: 0.4rem;
+  }
+  .theme-toggle {
+    display: grid;
+    place-items: center;
+    color: var(--ink-soft);
+    margin-right: -0.4rem;
+  }
+  .theme-toggle:hover {
+    color: var(--accent);
+  }
+
+  .menu-toggle {
+    display: none;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-right: -0.4rem;
+  }
+
+  @media (max-width: 54rem) {
+    .menu-toggle {
+      display: block;
+    }
+
+    .site-nav {
+      position: absolute;
+      inset: var(--header-h) 0 auto 0;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      padding: 1.25rem var(--gutter) 1.75rem;
+      background: var(--paper);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    /* Only hide the menu when JS can reopen it. */
+    :global(.js) .site-nav:not([data-open]) {
+      display: none;
+    }
+
+    .site-nav__list {
+      flex-direction: column;
+      gap: 0;
+    }
+    .site-nav a {
+      display: block;
+      padding-block: 0.7rem;
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      border-bottom: 0;
+    }
+    .site-nav a[aria-current='page'] {
+      color: var(--accent);
+    }
+
+    .site-nav__list--secondary {
+      margin-top: 1rem;
+      padding: 1rem 0 0;
+      border-top: 1px solid var(--rule);
+    }
+    .site-nav__list--secondary::before {
+      display: none;
+    }
+    .site-nav__list--secondary a {
+      font-size: 1.375rem;
+    }
+
+    .theme-toggle {
+      align-self: flex-start;
+      margin: 1rem 0 0 -0.4rem;
+    }
+  }
+</style>

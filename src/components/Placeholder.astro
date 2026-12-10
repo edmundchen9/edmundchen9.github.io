@@ -1,0 +1,51 @@
+---
+interface Props {
+  /** CSS aspect-ratio value, e.g. "4 / 5" or "16 / 10". */
+  ratio?: string;
+  /** What the image will be. Shown as a quiet label. */
+  label?: string;
+  /** 0-3. Varies the tone so a row of placeholders doesn't look like one slab. */
+  tone?: number;
+}
+
+const { ratio = '4 / 3', label = 'Image', tone = 0 } = Astro.props;
+const ratioValue = ratio.replace('/', ' / ').replace(/\s+/g, ' ');
+---
+
+<div class={`placeholder placeholder--${tone % 4}`} style={`aspect-ratio: ${ratioValue}`}>
+  <span class="placeholder__label">{label}</span>
+</div>
+
+<style>
+  .placeholder {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: flex-end;
+    padding: clamp(0.75rem, 2vw, 1.25rem);
+    background: color-mix(in srgb, var(--ink) 7%, var(--paper));
+    border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+    overflow: hidden;
+  }
+  .placeholder--1 {
+    background: color-mix(in srgb, var(--accent) 12%, var(--paper));
+  }
+  .placeholder--2 {
+    background: color-mix(in srgb, var(--ink) 11%, var(--paper));
+  }
+  .placeholder--3 {
+    background: color-mix(in srgb, var(--accent) 6%, var(--paper-2));
+  }
+
+  .placeholder__label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .placeholder__label::after {
+    content: ' \00b7  image to come';
+    opacity: 0.7;
+  }
+</style>

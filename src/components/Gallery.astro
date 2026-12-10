@@ -1,0 +1,331 @@
+---
+import { getImage } from 'astro:assets';
+import Media from './Media.astro';
+import type { Plate } from '../lib/gallery';
+
+interface Props {
+  plates: Plate[];
+  /** Columns on large screens. Portraits read well in 3, landscapes in 2. */
+  columns?: 2 | 3;
+  title: string;
+}
+
+const { plates, columns = 2, title } = Astro.props;
+
+const items = await Promise.all(
+  plates.map(async (plate, i) => {
+    const full = plate.image ? await getImage({ src: plate.image, width: 2200, format: 'webp' }) : undefined;
+    const [w, h] = plate.ratio.split('/').map((n) => parseFloat(n));
+    const r = h ? w / h : 1;
+    return { plate, i, full, r: Math.round(r * 1000) / 1000 };
+  }),
+);
+---
+
+<div class="gallery" data-gallery data-columns={columns}>
+  <ul class="gallery__grid">
+    {
+      items.map(({ plate, i, full, r }) => (
+        <li class="gallery__item reveal" style={`--r:${r}`}>
+          <button
+            class="plate"
+            type="button"
+            data-plate
+            data-index={i}
+            data-full={full?.src}
+            data-ratio={plate.ratio}
+            data-alt={plate.alt}
+            data-label={plate.label}
+            data-caption={plate.caption ?? ''}
+          >
+            <span class="visually-hidden">Open plate {plate.n} of {plates.length} full size. </span>
+            <Media
+              image={plate.image}
+              alt={plate.alt}
+              label={plate.label}
+              ratio={plate.image ? undefined : plate.ratio}
+              tone={i}
+              sizes={columns === 3 ? '(min-width: 64rem) 380px, (min-width: 36rem) 50vw, 100vw' : '(min-width: 54rem) 560px, (min-width: 36rem) 50vw, 100vw'}
+            />
+          </button>
+          <p class="plate-caption caption">
+            <span>Plate {String(plate.n).padStart(2, '0')}</span>
+            {plate.caption && <span> &middot; {plate.caption}</span>}
+          </p>
+        </li>
+      ))
+    }
+  </ul>
+
+  <dialog class="lightbox" aria-label={`${title}: image viewer`}>
+    <div class="lightbox__bar">
+      <p class="caption lightbox__count" aria-live="polite"></p>
+      <button class="lightbox__btn" type="button" data-lb-close>Close</button>
+    </div>
+    <div class="lightbox__stage">
+      <button class="lightbox__nav lightbox__nav--prev" type="button" data-lb-prev aria-label="Previous plate">&larr;</button>
+      <figure class="lightbox__figure">
+        <div class="lightbox__media"></div>
+        <figcaption class="caption lightbox__caption"></figcaption>
+      </figure>
+      <button class="lightbox__nav lightbox__nav--next" type="button" data-lb-next aria-label="Next plate">&rarr;</button>
+    </div>
+  </dialog>
+</div>
+
+<style>
+  /* Justified rows: every image in a row shares a height, and plates read
+     left to right in order. --r is each plate's width / height. */
+  .gallery {
+    --row-h: 14rem;
+  }
+  @media (min-width: 36rem) {
+    .gallery {
+      --row-h: 18rem;
+    }
+  }
+  @media (min-width: 54rem) {
+    .gallery[data-columns='2'] {
+      --row-h: 23rem;
+    }
+    .gallery[data-columns='3'] {
+      --row-h: 27rem;
+    }
+  }
+
+  .gallery__grid {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(1.25rem, 3vw, 2rem) clamp(0.75rem, 2vw, 1.5rem);
+  }
+  /* Keeps a short final row from stretching to full width. */
+  .gallery__grid::after {
+    content: '';
+    flex-grow: 1000;
+  }
+
+  .gallery__item {
+    flex: var(--r) 1 calc(var(--r) * var(--row-h));
+    min-width: 0;
+  }
+
+  .plate {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+    overflow: hidden;
+  }
+  .plate :global(img) {
+    width: 100%;
+    transition: transform 0.6s ease;
+  }
+  .plate:hover :global(img),
+  .plate:hover :global(.placeholder) {
+    transform: scale(1.015);
+  }
+  .plate :global(.placeholder) {
+    transition: transform 0.6s ease;
+  }
+
+  .plate-caption {
+    margin-top: 0.5rem;
+  }
+
+  /* Lightbox */
+  .lightbox {
+    width: 100vw;
+    max-width: none;
+    height: 100vh;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: color-mix(in srgb, var(--paper) 97%, transparent);
+    color: var(--ink);
+    overflow: hidden;
+  }
+  .lightbox[open] {
+    display: grid;
+    grid-template-rows: auto 1fr;
+  }
+  .lightbox::backdrop {
+    background: var(--paper);
+  }
+  .lightbox__bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.9rem var(--gutter);
+  }
+  .lightbox__btn {
+    background: none;
+    border: 0;
+    padding: 0.5rem 0;
+    cursor: pointer;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .lightbox__btn:hover {
+    color: var(--accent);
+  }
+  .lightbox__stage {
+    min-height: 0;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(0.25rem, 2vw, 1.5rem);
+    padding: 0 clamp(0.5rem, 2vw, 2rem) 1.25rem;
+  }
+  .lightbox__figure {
+    height: 100%;
+    min-height: 0;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 0.75rem;
+    justify-items: center;
+  }
+  .lightbox__media {
+    min-height: 0;
+    width: 100%;
+    display: grid;
+    place-items: center;
+  }
+  .lightbox__media :global(img) {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+  .lightbox__media :global(.lb-placeholder) {
+    max-width: 100%;
+    max-height: 100%;
+    height: 100%;
+    background: color-mix(in srgb, var(--ink) 8%, var(--paper));
+    border: 1px solid var(--rule);
+    display: flex;
+    align-items: flex-end;
+    padding: 1rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .lightbox__caption {
+    text-align: center;
+  }
+  .lightbox__nav {
+    background: none;
+    border: 0;
+    cursor: pointer;
+    font-size: 1.75rem;
+    padding: 0.75rem;
+    line-height: 1;
+  }
+  .lightbox__nav:hover {
+    color: var(--accent);
+  }
+
+  :global(body:has(dialog[open])) {
+    overflow: hidden;
+  }
+
+  @media (max-width: 36rem) {
+    .lightbox__stage {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr) auto;
+    }
+    .lightbox__figure {
+      grid-row: 1;
+    }
+    .lightbox__nav {
+      grid-row: 2;
+      justify-self: start;
+    }
+    .lightbox__nav--next {
+      justify-self: end;
+      margin-top: -3.2rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .plate :global(img),
+    .plate :global(.placeholder) {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((gallery) => {
+    const dialog = gallery.querySelector<HTMLDialogElement>('dialog');
+    const plates = Array.from(gallery.querySelectorAll<HTMLButtonElement>('[data-plate]'));
+    if (!dialog || !plates.length) return;
+
+    const media = dialog.querySelector<HTMLElement>('.lightbox__media')!;
+    const caption = dialog.querySelector<HTMLElement>('.lightbox__caption')!;
+    const count = dialog.querySelector<HTMLElement>('.lightbox__count')!;
+    let current = 0;
+
+    const show = (index: number) => {
+      current = (index + plates.length) % plates.length;
+      const plate = plates[current];
+      const { full, alt, label, ratio, caption: text } = plate.dataset;
+      media.replaceChildren();
+      if (full) {
+        const img = new Image();
+        img.src = full;
+        img.alt = alt ?? '';
+        media.append(img);
+      } else {
+        const box = document.createElement('div');
+        box.className = 'lb-placeholder';
+        box.style.aspectRatio = (ratio ?? '4 / 5').replace('/', ' / ');
+        box.setAttribute('role', 'img');
+        box.setAttribute('aria-label', `Image coming soon: ${label ?? ''}`);
+        box.textContent = `${label ?? ''} \u00b7 image to come`;
+        media.append(box);
+      }
+      caption.textContent = text || '';
+      count.textContent = `Plate ${current + 1} of ${plates.length}`;
+    };
+
+    plates.forEach((plate, i) =>
+      plate.addEventListener('click', () => {
+        show(i);
+        dialog.showModal();
+      }),
+    );
+
+    dialog.querySelector('[data-lb-close]')?.addEventListener('click', () => dialog.close());
+    dialog.querySelector('[data-lb-prev]')?.addEventListener('click', () => show(current - 1));
+    dialog.querySelector('[data-lb-next]')?.addEventListener('click', () => show(current + 1));
+
+    // Click outside the picture closes it.
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog || (e.target as HTMLElement).classList.contains('lightbox__stage')) dialog.close();
+    });
+
+    dialog.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') show(current - 1);
+      if (e.key === 'ArrowRight') show(current + 1);
+    });
+
+    // Swipe on touch screens
+    let startX = 0;
+    dialog.addEventListener('pointerdown', (e) => (startX = e.clientX));
+    dialog.addEventListener('pointerup', (e) => {
+      const dx = e.clientX - startX;
+      if (e.pointerType === 'touch' && Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
+    });
+  });
+</script>

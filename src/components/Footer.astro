@@ -1,0 +1,72 @@
+---
+import { site } from '../lib/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__top">
+      <div>
+        <p class="caption">Say hello</p>
+        <a class="site-footer__email" href={`mailto:${site.email}`}>{site.email}</a>
+      </div>
+
+      <ul class="site-footer__links" aria-label="Elsewhere">
+        <li><a href={site.social.linkedin} rel="me noopener" target="_blank">LinkedIn</a></li>
+        <li><a href={site.social.github} rel="me noopener" target="_blank">GitHub</a></li>
+        <li><a href={site.social.instagram} rel="me noopener" target="_blank">Instagram</a></li>
+        <li><a href={site.resume}>Resume (PDF)</a></li>
+      </ul>
+    </div>
+
+    <div class="site-footer__bottom caption">
+      <span>&copy; {year} {site.name}</span>
+      <span>{site.location}</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: clamp(3rem, 8vw, 7rem);
+    padding-block: clamp(2.5rem, 6vw, 4.5rem) 1.75rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .site-footer__top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 2.5rem;
+  }
+
+  .site-footer__email {
+    display: inline-block;
+    margin-top: 0.5rem;
+    font-family: var(--font-serif);
+    font-size: clamp(1.15rem, 0.6rem + 2.6vw, 2.25rem);
+    letter-spacing: -0.015em;
+    text-decoration-color: var(--accent);
+    overflow-wrap: anywhere;
+  }
+
+  .site-footer__links {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    font-weight: 500;
+    font-size: 0.9375rem;
+  }
+
+  .site-footer__bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: clamp(2.5rem, 6vw, 4rem);
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+  }
+</style>

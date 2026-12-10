@@ -1,0 +1,36 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GalleryDetail from '../../components/GalleryDetail.astro';
+import { getPlates } from '../../lib/gallery';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('photography')).sort((a, b) => a.data.order - b.data.order);
+  return all.map((entry, i) => ({
+    params: { id: entry.id },
+    props: { entry, prev: all[i - 1], next: all[i + 1], position: i + 1, total: all.length },
+  }));
+}
+
+const { entry, prev, next, position, total } = Astro.props;
+const plates = await getPlates('photography', entry);
+const link = (e?: typeof entry) => (e ? { href: `/photography/${e.id}/`, title: e.data.title } : undefined);
+---
+
+<BaseLayout
+  title={`${entry.data.title} \u00b7 Photography`}
+  description={entry.data.description ?? `${entry.data.title}, a photography series by Edmund Chen.`}
+>
+  <GalleryDetail
+    entry={entry}
+    plates={plates}
+    folio="Photography"
+    position={position}
+    total={total}
+    prev={link(prev)}
+    next={link(next)}
+    backHref="/photography/"
+    backLabel="All photography"
+    columns={2}
+  />
+</BaseLayout>

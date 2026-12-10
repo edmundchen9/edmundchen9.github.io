@@ -1,0 +1,30 @@
+{
+  "title": "UNIQLO Yellow and Blue",
+  "order": 6,
+  "group": "styled-japan",
+  "description": "UNIQLO yellow and blue in sunny Kamakura.",
+  "location": "Meigetsuin and beaches, Kamakura, Japan",
+  "date": "June 13, 2024",
+  "plates": [
+    {
+      "ratio": "4 / 5"
+    },
+    {
+      "ratio": "4 / 5"
+    },
+    {
+      "ratio": "3 / 4"
+    },
+    {
+      "ratio": "4 / 5"
+    },
+    {
+      "ratio": "3 / 4"
+    },
+    {
+      "ratio": "4 / 5"
+    }
+  ],
+  "camera": "FujiFilm X100VI",
+  "software": "Lightroom and Illustrator"
+}

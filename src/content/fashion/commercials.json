@@ -1,0 +1,21 @@
+{
+  "title": "Commercials",
+  "order": 12,
+  "group": "modeling",
+  "description": "Commercial work.",
+  "location": "Detroit, MI and Columbia, MD",
+  "plates": [
+    {
+      "ratio": "4 / 5"
+    },
+    {
+      "ratio": "4 / 5"
+    },
+    {
+      "ratio": "4 / 5"
+    },
+    {
+      "ratio": "4 / 5"
+    }
+  ]
+}

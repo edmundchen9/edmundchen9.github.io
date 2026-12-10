@@ -1,0 +1,145 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Media from '../../components/Media.astro';
+
+const education = [
+  { when: '2020\u20132024', what: "Bachelor's degree in Computer Science", where: 'University of Virginia' },
+  { when: '2022', what: 'Google UX Design Professional Certificate', where: 'Coursera' },
+  { when: '2021', what: 'UX Summer Training Program', where: 'Forge' },
+];
+const services = [
+  'UX and product design',
+  'Web development',
+  'Graphic design',
+  'Photography and photo editing',
+  'Video editing',
+  'Tutoring',
+];
+const hobbies = ['Cooking', 'Fashion', 'Volleyball', 'Singing', 'Photography', 'Fitness'];
+---
+
+<BaseLayout
+  title="About"
+  description="Edmund Chen graduated from UVA in 2024 with a degree in Computer Science. He designs and builds software with accessibility in mind, and lives in Fairfax, VA."
+>
+  <PageHeader title="About" folio="Edmund Chen" folioRight="Fairfax, VA" />
+
+  <section class="wrap about">
+    <figure class="about__portrait">
+      <Media
+        src="about/portrait.png"
+        alt="Edmund in a grey three-piece suit and pink tie, smiling outdoors at dusk."
+        ratio="4 / 5"
+        sizes="(min-width: 54rem) 420px, 100vw"
+        loading="eager"
+      />
+    </figure>
+
+    <div class="about__text prose">
+      <p class="lede">
+        I'm Edmund. I graduated from UVA in 2024 with a degree in Computer Science, and I live in
+        Fairfax, Virginia.
+      </p>
+      <p>
+        My parents aren't fluent in English and have always struggled with technology, so from a
+        young age I was the one walking them through software and websites. I didn't see it at the
+        time, but that shaped how I think about design: if something only works for people who
+        already know how it works, it doesn't work. I try to build things that are modern and
+        accessible to users of every cultural and technical background.
+      </p>
+      <p>
+        I'm excited to learn and try new things. Outside of product work that has meant modeling,
+        film and photography editing, and I like pushing into new areas whenever I can. Those
+        portfolios have their own sections of this site: <a href="/photography/">Photography</a>{' '}
+        and <a href="/fashion/">Fashion</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section wrap facts" aria-label="Details">
+    <div>
+      <h2 class="caption">Education</h2>
+      <ul class="facts__list">
+        {
+          education.map((item) => (
+            <li>
+              <span class="caption">{item.when}</span>
+              <span class="facts__main">{item.what}</span>
+              <span class="facts__sub">{item.where}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="caption">Services</h2>
+      <ul class="facts__list">
+        {services.map((item) => <li><span class="facts__main">{item}</span></li>)}
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="caption">Hobbies</h2>
+      <ul class="facts__list">
+        {hobbies.map((item) => <li><span class="facts__main">{item}</span></li>)}
+      </ul>
+      <p class="facts__more"><a class="link-arrow" href="/hobby-corner/">Hobby Corner</a></p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .about {
+    display: grid;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+  .about__portrait {
+    max-width: 26rem;
+  }
+
+  @media (min-width: 54rem) {
+    .about {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+  }
+
+  .facts {
+    display: grid;
+    gap: 2.5rem;
+  }
+  .facts h2 {
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .facts__list {
+    list-style: none;
+    padding: 0;
+  }
+  .facts__list li {
+    display: grid;
+    padding-block: 0.75rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .facts__main {
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+    line-height: 1.25;
+  }
+  .facts__sub {
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+  }
+  .facts__more {
+    margin-top: 1.25rem;
+  }
+
+  @media (min-width: 54rem) {
+    .facts {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 3rem;
+    }
+  }
+</style>

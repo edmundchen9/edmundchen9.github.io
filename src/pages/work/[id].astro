@@ -1,0 +1,165 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+
+export async function getStaticPaths() {
+  const entries = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+  return entries.map((entry, i) => ({
+    params: { id: entry.id },
+    props: { entry, prev: entries[i - 1], next: entries[i + 1], position: i + 1, total: entries.length },
+  }));
+}
+
+const { entry, prev, next, position, total } = Astro.props;
+const { Content } = await render(entry);
+const { title, summary, role, timeline, team, tools, links } = entry.data;
+
+const meta = [
+  { label: 'Role', value: role },
+  { label: 'Timeline', value: timeline },
+  team ? { label: 'Team', value: team } : null,
+  tools.length ? { label: 'Tools', value: tools.join(', ') } : null,
+].filter(Boolean) as { label: string; value: string }[];
+---
+
+<BaseLayout title={title} description={summary}>
+  <PageHeader title={title} folio="Case study" folioRight={`${String(position).padStart(2, '0')} / ${String(total).padStart(2, '0')}`}>
+    {summary}
+  </PageHeader>
+
+  <div class="wrap">
+    <dl class="meta">
+      {
+        meta.map((item) => (
+          <div>
+            <dt class="caption">{item.label}</dt>
+            <dd>{item.value}</dd>
+          </div>
+        ))
+      }
+      {
+        links.length > 0 && (
+          <div>
+            <dt class="caption">Links</dt>
+            <dd>
+              {links.map((link) => (
+                <a href={link.href} target="_blank" rel="noopener">
+                  {link.label}
+                </a>
+              ))}
+            </dd>
+          </div>
+        )
+      }
+    </dl>
+
+    <article class="case-body prose">
+      <Content />
+    </article>
+
+    <nav class="pager" aria-label="More case studies">
+      {
+        prev ? (
+          <a href={`/work/${prev.id}/`} rel="prev">
+            <span class="caption">Previous</span>
+            <span class="pager__title">{prev.data.title}</span>
+          </a>
+        ) : (
+          <span />
+        )
+      }
+      {
+        next ? (
+          <a href={`/work/${next.id}/`} rel="next" class="pager__next">
+            <span class="caption">Next</span>
+            <span class="pager__title">{next.data.title}</span>
+          </a>
+        ) : (
+          <a href="/work/" class="pager__next">
+            <span class="caption">Back to</span>
+            <span class="pager__title">All case studies</span>
+          </a>
+        )
+      }
+    </nav>
+  </div>
+</BaseLayout>
+
+<style>
+  .meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: 1.25rem 2rem;
+    margin: 0 0 clamp(2.5rem, 6vw, 4.5rem);
+    padding-block: 1.25rem;
+    border-block: 1px solid var(--rule);
+  }
+  .meta dt {
+    margin-bottom: 0.25rem;
+  }
+  .meta dd {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+  .meta dd a {
+    display: block;
+  }
+
+  /* Text sits in a centred column; figures can break out to "wide". */
+  .case-body {
+    max-width: none;
+    display: grid;
+    grid-template-columns:
+      [wide-start] minmax(0, 1fr)
+      [text-start] minmax(0, var(--measure))
+      [text-end] minmax(0, 1fr)
+      [wide-end];
+  }
+  .case-body > :global(*) {
+    grid-column: text;
+  }
+  .case-body > :global(* + *) {
+    margin-top: 1.1em;
+  }
+  .case-body > :global(h2) {
+    margin-top: clamp(2.5rem, 6vw, 4rem);
+  }
+  .case-body > :global(.figure) {
+    margin-block: clamp(1.75rem, 4vw, 3rem);
+  }
+  .case-body > :global(.figure--wide) {
+    grid-column: wide;
+  }
+
+  @media (max-width: 54rem) {
+    /* On small screens the text column simply fills the width. */
+    .case-body {
+      grid-template-columns: [wide-start text-start] minmax(0, 1fr) [text-end wide-end];
+    }
+  }
+
+  .pager {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: clamp(3.5rem, 8vw, 6rem);
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule);
+  }
+  .pager a {
+    display: grid;
+    gap: 0.25rem;
+    text-decoration: none;
+  }
+  .pager__next {
+    text-align: right;
+    grid-column: 2;
+  }
+  .pager__title {
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+    line-height: 1.2;
+  }
+</style>

@@ -1,0 +1,125 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Media from '../../components/Media.astro';
+
+// TODO: confirm this is the Mind Maze repo (ENGL 3500 final game).
+const mindMazeRepo = 'https://github.com/edmundchen9/LG-FinalGame';
+
+const interests = [
+  { title: 'Photography', note: '2021 \u2013 present', src: 'hobby/photography.jpg', href: '/photography/', ratio: '4 / 5' },
+  { title: 'Cooking', note: '2023 \u2013 present', src: 'hobby/cooking.jpg', ratio: '4 / 5' },
+  { title: 'Magazine and photo collages', src: 'hobby/collages.jpg', href: '/fashion/', ratio: '4 / 5' },
+  { title: 'Pixel art', src: 'hobby/pixel-art.png', ratio: '4 / 5' },
+  { title: 'Vectors and logos', src: 'hobby/vectors.png', ratio: '4 / 5' },
+];
+---
+
+<BaseLayout
+  title="Hobby Corner"
+  description="Side projects and things I make for fun: a Unity game, pixel art, vector logos, collages, photography and cooking."
+>
+  <PageHeader title="Hobby Corner" folio="Side projects">
+    The things I make when nobody asked me to.
+  </PageHeader>
+
+  <section class="wrap feature" aria-labelledby="maze-h">
+    <div class="feature__media reveal">
+      <Media src="hobby/mind-maze.png" alt="Mind Maze gameplay" label="Mind Maze, gameplay" ratio="16 / 10" tone={2} sizes="(min-width: 54rem) 700px, 100vw" />
+    </div>
+    <div class="feature__text prose">
+      <p class="caption">Video games</p>
+      <h2 id="maze-h">Mind Maze</h2>
+      <p>
+        I made this game in Unity as my final project for ENGL 3500: Literary Games. The class looks
+        at the role games play as a storytelling medium, and how playing an experience, rather than
+        watching one, can produce a deeper and different kind of meaning.
+      </p>
+      <p>Install it and play for yourself; the repo readme has the steps.</p>
+      <p><a class="link-arrow" href={mindMazeRepo} target="_blank" rel="noopener">View on GitHub</a></p>
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="more-h">
+    <h2 id="more-h" class="more-title">And also</h2>
+    <ul class="grid">
+      {
+        interests.map((item, i) => (
+          <li class="reveal">
+            {item.href ? (
+              <a href={item.href}>
+                <Media src={item.src} alt="" label={item.title} ratio={item.ratio} tone={i} sizes="(min-width: 54rem) 300px, 50vw" />
+                <span class="grid__title">{item.title}</span>
+                {item.note && <span class="caption">{item.note}</span>}
+              </a>
+            ) : (
+              <div>
+                <Media src={item.src} alt="" label={item.title} ratio={item.ratio} tone={i} sizes="(min-width: 54rem) 300px, 50vw" />
+                <span class="grid__title">{item.title}</span>
+                {item.note && <span class="caption">{item.note}</span>}
+              </div>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</BaseLayout>
+
+<style>
+  .feature {
+    display: grid;
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: center;
+    padding-bottom: clamp(3rem, 7vw, 6rem);
+  }
+  .feature__text > * + * {
+    margin-top: 1rem;
+  }
+  .feature__text h2 {
+    margin-top: 0.5rem;
+  }
+
+  .more-title {
+    font-size: var(--step-2);
+    margin-bottom: clamp(1.25rem, 3vw, 2rem);
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .grid {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.25rem, 3vw, 2rem) clamp(0.75rem, 2vw, 1.5rem);
+    align-items: start;
+  }
+  .grid a,
+  .grid div {
+    display: grid;
+    gap: 0.3rem;
+    text-decoration: none;
+  }
+  .grid a:hover {
+    color: inherit;
+  }
+  .grid :global(.placeholder),
+  .grid :global(img) {
+    margin-bottom: 0.4rem;
+  }
+  .grid__title {
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+    line-height: 1.2;
+  }
+
+  @media (min-width: 54rem) {
+    .feature {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    }
+    .grid {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+</style>

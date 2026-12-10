@@ -1,0 +1,61 @@
+---
+import type { Experience } from '../data/experience';
+interface Props {
+  items: Experience[];
+}
+const { items } = Astro.props;
+---
+
+<ul class="experience">
+  {
+    items.map((item) => (
+      <li class="experience__item">
+        <span class="experience__dates caption">{item.dates}</span>
+        <span class="experience__main">
+          <span class="experience__company">
+            {item.caseStudy ? <a href={`/work/${item.caseStudy}/`}>{item.company}</a> : item.company}
+          </span>
+          {item.role && <span class="experience__role">{item.role}</span>}
+          {item.note && <span class="caption"> &middot; {item.note}</span>}
+        </span>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .experience {
+    list-style: none;
+    padding: 0;
+  }
+  .experience__item {
+    display: grid;
+    gap: 0.15rem 2rem;
+    padding-block: 1rem;
+    border-top: 1px solid var(--rule);
+  }
+  .experience__item:last-child {
+    border-bottom: 1px solid var(--rule);
+  }
+  .experience__main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.9rem;
+  }
+  .experience__company {
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+    line-height: 1.2;
+  }
+  .experience__role {
+    color: var(--ink-soft);
+  }
+
+  @media (min-width: 40rem) {
+    .experience__item {
+      grid-template-columns: 13rem 1fr;
+      align-items: baseline;
+    }
+  }
+</style>

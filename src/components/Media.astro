@@ -1,0 +1,53 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { resolveImage } from '../lib/images';
+import Placeholder from './Placeholder.astro';
+
+interface Props {
+  /** Path relative to src/assets. If the file doesn't exist yet, a placeholder is drawn. */
+  src?: string;
+  /** Already-resolved image metadata (used by galleries that discover files by folder). */
+  image?: ImageMetadata;
+  alt?: string;
+  /** Force a crop, e.g. "4 / 5". Omit to keep the image's natural proportions. */
+  ratio?: string;
+  /** Used for the placeholder and as fallback alt text. */
+  label?: string;
+  tone?: number;
+  sizes?: string;
+  loading?: 'lazy' | 'eager';
+  class?: string;
+}
+
+const {
+  src,
+  image: given,
+  alt,
+  ratio,
+  label = 'Image',
+  tone = 0,
+  sizes = '(min-width: 78rem) 1100px, 100vw',
+  loading = 'lazy',
+  class: className,
+} = Astro.props;
+
+const image = given ?? (await resolveImage(src));
+---
+
+{
+  image ? (
+    <Image
+      src={image}
+      alt={alt ?? label}
+      widths={[480, 800, 1200, 1800]}
+      sizes={sizes}
+      loading={loading}
+      decoding="async"
+      class={className}
+      style={ratio ? `aspect-ratio:${ratio.replace('/', ' / ')};width:100%;object-fit:cover` : undefined}
+    />
+  ) : (
+    <Placeholder ratio={ratio ?? '4 / 3'} label={label} tone={tone} />
+  )
+}

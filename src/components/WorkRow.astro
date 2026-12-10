@@ -1,0 +1,120 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Media from './Media.astro';
+
+interface Props {
+  entry: CollectionEntry<'work'>;
+  index: number;
+}
+
+const { entry, index } = Astro.props;
+const { title, summary, role, year, cover, coverAlt } = entry.data;
+const number = String(index + 1).padStart(2, '0');
+---
+
+<li class="work-row reveal">
+  <a class="work-row__link" href={`/work/${entry.id}/`}>
+    <span class="work-row__num caption">{number}</span>
+
+    <span class="work-row__text">
+      <span class="work-row__title">{title}</span>
+      <span class="work-row__summary">{summary}</span>
+      <span class="work-row__meta caption">{role} &middot; {year}</span>
+    </span>
+
+    <span class="work-row__media">
+      <Media src={cover} alt={coverAlt ?? ''} label={title} ratio="4 / 3" tone={index} sizes="(min-width: 54rem) 320px, 100vw" />
+    </span>
+  </a>
+</li>
+
+<style>
+  .work-row {
+    list-style: none;
+    border-top: 1px solid var(--rule);
+  }
+  .work-row:last-child {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .work-row__link {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    grid-template-areas:
+      'num media'
+      'text text';
+    gap: 0.75rem 1rem;
+    padding-block: clamp(1.25rem, 3vw, 2rem);
+    text-decoration: none;
+  }
+  .work-row__link:hover {
+    color: inherit;
+  }
+
+  .work-row__num {
+    grid-area: num;
+    padding-top: 0.35rem;
+  }
+  .work-row__media {
+    grid-area: media;
+    display: block;
+    overflow: hidden;
+  }
+  .work-row__media :global(img),
+  .work-row__media :global(.placeholder) {
+    transition: transform 0.5s ease;
+  }
+  .work-row__text {
+    grid-area: text;
+    display: grid;
+    gap: 0.5rem;
+    align-content: start;
+  }
+
+  .work-row__title {
+    font-family: var(--font-serif);
+    font-size: var(--step-2);
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    justify-self: start;
+    transition: background-size 0.3s ease;
+  }
+  .work-row__link:hover .work-row__title,
+  .work-row__link:focus-visible .work-row__title {
+    background-size: 100% 1px;
+  }
+  .work-row__link:hover .work-row__media :global(img),
+  .work-row__link:hover .work-row__media :global(.placeholder) {
+    transform: scale(1.02);
+  }
+
+  .work-row__summary {
+    max-width: 34em;
+    color: var(--ink-soft);
+  }
+
+  @media (min-width: 54rem) {
+    .work-row__link {
+      grid-template-columns: 3.5rem 1fr 20rem;
+      grid-template-areas: 'num text media';
+      gap: 2rem;
+      align-items: center;
+    }
+    .work-row__num {
+      align-self: start;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .work-row__media :global(img),
+    .work-row__media :global(.placeholder) {
+      transition: none;
+    }
+    .work-row__link:hover .work-row__media :global(img),
+    .work-row__link:hover .work-row__media :global(.placeholder) {
+      transform: none;
+    }
+  }
+</style>
