@@ -51,6 +51,13 @@ export function metaLine(entry: GalleryEntry) {
   return [location, date].filter(Boolean).join(' \u00b7 ');
 }
 
+/** Lookbook series open as a page-turn book. Modeling stays a contact sheet. */
+const bookGroups = new Set(['editorials', 'styled-japan', 'styled-brands', 'magazine']);
+
+export function usesBook(entry: GalleryEntry) {
+  return !!entry.data.group && bookGroups.has(entry.data.group);
+}
+
 export const fashionGroups: { id: string; title: string; intro?: string }[] = [
   { id: 'editorials', title: 'Editorials', intro: 'Travel and milestone stories, shot and edited by me.' },
   {
