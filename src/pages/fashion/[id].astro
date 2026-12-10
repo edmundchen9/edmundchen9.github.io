@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import GalleryDetail from '../../components/GalleryDetail.astro';
-import { getPlates } from '../../lib/gallery';
+import { getPlates, usesBook } from '../../lib/gallery';
 
 export async function getStaticPaths() {
   const all = (await getCollection('fashion')).sort((a, b) => a.data.order - b.data.order);
@@ -32,5 +32,6 @@ const link = (e?: typeof entry) => (e ? { href: `/fashion/${e.id}/`, title: e.da
     backHref="/fashion/"
     backLabel="All fashion"
     columns={3}
+    view={usesBook(entry) ? 'book' : 'grid'}
   />
 </BaseLayout>

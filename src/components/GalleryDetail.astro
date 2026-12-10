@@ -1,6 +1,7 @@
 ---
 import PageHeader from './PageHeader.astro';
 import Gallery from './Gallery.astro';
+import Book from './Book.astro';
 import type { GalleryEntry, Plate } from '../lib/gallery';
 
 interface Props {
@@ -14,9 +15,11 @@ interface Props {
   backHref: string;
   backLabel: string;
   columns?: 2 | 3;
+  /** Lookbook series turn like a book. Everything else stays a grid. */
+  view?: 'grid' | 'book';
 }
 
-const { entry, plates, folio, position, total, prev, next, backHref, backLabel, columns = 2 } = Astro.props;
+const { entry, plates, folio, position, total, prev, next, backHref, backLabel, columns = 2, view = 'grid' } = Astro.props;
 const { title, description, location, date, camera, lens, software } = entry.data;
 
 const meta = [
@@ -46,7 +49,7 @@ const meta = [
     )
   }
 
-  <Gallery plates={plates} columns={columns} title={title} />
+  {view === 'book' ? <Book plates={plates} title={title} /> : <Gallery plates={plates} columns={columns} title={title} />}
 
   <nav class="pager" aria-label={`More from ${backLabel}`}>
     {

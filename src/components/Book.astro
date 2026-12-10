@@ -1,0 +1,634 @@
+---
+import { getImage } from 'astro:assets';
+import type { Plate } from '../lib/gallery';
+
+interface Props {
+  plates: Plate[];
+  title: string;
+}
+
+const { plates, title } = Astro.props;
+
+const pages = await Promise.all(
+  plates.map(async (plate) => ({
+    plate,
+    image: plate.image ? await getImage({ src: plate.image, width: 1600, format: 'webp' }) : undefined,
+  })),
+);
+
+const total = String(pages.length).padStart(2, '0');
+---
+
+<div class="book" data-book>
+  <div class="book__scene" tabindex="0" role="group" aria-label={`${title}, a book you can turn`}>
+    <div class="book__source">
+      {
+        pages.map(({ plate, image }, i) => (
+          <div class="sheet" data-sheet data-caption={plate.caption ?? ''}>
+            <div class="sheet__frame">
+              {image ? (
+                <img src={image.src} alt={plate.alt} width={image.attributes.width} height={image.attributes.height} />
+              ) : (
+                <div class={`sheet__placeholder sheet__placeholder--${i % 4}`}>
+                  <span>{plate.label}</span>
+                </div>
+              )}
+            </div>
+            <span class="sheet__num" aria-hidden="true">{String(plate.n).padStart(2, '0')}</span>
+          </div>
+        ))
+      }
+    </div>
+    <div class="book__spread" data-spread>
+      <div class="book__board book__board--left" data-board="left"></div>
+      <div class="book__spine" aria-hidden="true"></div>
+      <div class="book__board book__board--right" data-board="right"></div>
+      <div class="book__leaf" data-leaf hidden>
+        <div class="book__face book__face--front" data-face="front"></div>
+        <div class="book__face book__face--back" data-face="back"></div>
+      </div>
+    </div>
+  </div>
+
+  <p class="caption book__status" data-status aria-live="polite">Page 01 / {total}</p>
+  <p class="book__caption" data-caption-out hidden></p>
+
+  <div class="book__nav">
+    <button type="button" data-book-prev disabled>Previous <span class="visually-hidden">page</span></button>
+    <button type="button" data-book-next disabled={pages.length < 2}>Next <span class="visually-hidden">page</span></button>
+  </div>
+
+</div>
+
+<style>
+  .book {
+    --spine: 14px;
+    --book-h: min(62dvh, calc(100dvh - var(--header-h) - 8.5rem));
+    margin-top: clamp(0.5rem, 2vw, 1.5rem);
+  }
+
+  .book__scene {
+    width: min(100%, calc(var(--book-h) * 0.75));
+    margin-inline: auto;
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .book__scene:focus-visible {
+    outline: 1px solid var(--ink);
+    outline-offset: 6px;
+  }
+  .book__scene.is-dragging {
+    cursor: grabbing;
+  }
+
+  .book__spread {
+    position: relative;
+    display: none;
+    aspect-ratio: 3 / 4;
+    perspective: 2400px;
+    background: color-mix(in srgb, var(--ink) 5%, var(--paper));
+    box-shadow:
+      0 1px 1px color-mix(in srgb, var(--ink) 6%, transparent),
+      0 16px 40px color-mix(in srgb, var(--ink) 14%, transparent);
+  }
+  .book.is-ready .book__spread {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .book__board {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    background: color-mix(in srgb, var(--ink) 4%, var(--paper));
+  }
+  .book__board > .sheet,
+  .book__face > .sheet {
+    position: absolute;
+    inset: 0;
+  }
+  .book__board--left,
+  .book__spine {
+    display: none;
+  }
+
+  .book__leaf {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 2;
+    transform-style: preserve-3d;
+    pointer-events: none;
+    will-change: transform;
+  }
+  .book__leaf.is-forward,
+  .book__leaf.is-back {
+    left: 0;
+    width: 100%;
+    transform-origin: center center;
+  }
+  .book__face {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background: var(--paper);
+  }
+  .book__face--back {
+    transform: rotateY(180deg);
+  }
+  .book__face--front::after,
+  .book__face--back::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .book__face--front::after {
+    background: linear-gradient(90deg, color-mix(in srgb, var(--ink) 28%, transparent), transparent 42%);
+    opacity: var(--p, 0);
+  }
+  .book__face--back::after {
+    background: linear-gradient(270deg, color-mix(in srgb, var(--ink) 28%, transparent), transparent 42%);
+    opacity: calc(1 - var(--p, 0));
+  }
+
+  .sheet {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: var(--paper);
+    list-style: none;
+  }
+  .sheet__frame {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    padding: clamp(0.4rem, 1.2vw, 0.85rem);
+    padding-bottom: 1.6rem;
+  }
+  .sheet img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+  .sheet__placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    padding: 0.85rem;
+    background: color-mix(in srgb, var(--ink) 7%, var(--paper));
+  }
+  .sheet__placeholder--1 {
+    background: color-mix(in srgb, var(--accent) 12%, var(--paper));
+  }
+  .sheet__placeholder--2 {
+    background: color-mix(in srgb, var(--ink) 11%, var(--paper));
+  }
+  .sheet__placeholder--3 {
+    background: color-mix(in srgb, var(--accent) 6%, var(--paper-2));
+  }
+  .sheet__placeholder span {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .sheet__placeholder span::after {
+    content: ' \00b7  image to come';
+    opacity: 0.7;
+  }
+  .sheet__num {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.4rem;
+    text-align: center;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    color: var(--ink-soft);
+  }
+
+  /* Before the script runs, show the opening page (two pages on a wide screen). */
+  .book__source {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    display: grid;
+    box-shadow:
+      0 1px 1px color-mix(in srgb, var(--ink) 6%, transparent),
+      0 16px 40px color-mix(in srgb, var(--ink) 14%, transparent);
+  }
+  .book__source .sheet:not(:first-child) {
+    display: none;
+  }
+  .book.is-ready .book__source {
+    display: none;
+  }
+
+  .book__status {
+    margin: 0.9rem 0 0;
+    text-align: center;
+  }
+  .book__caption {
+    margin: 0.35rem auto 0;
+    max-width: 36rem;
+    text-align: center;
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+  }
+  .book__nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    max-width: 36rem;
+    margin: 0.85rem auto 0;
+  }
+  .book__nav button {
+    background: none;
+    border: 0;
+    padding: 0.35rem 0;
+    cursor: pointer;
+    font: inherit;
+    font-size: var(--step--1);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .book__nav button:hover:not(:disabled) {
+    color: var(--accent);
+  }
+  .book__nav button:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  @media (min-width: 48rem) {
+    .book__scene {
+      width: min(100%, calc(var(--book-h) * 1.5));
+    }
+    .book__source {
+      aspect-ratio: 3 / 2;
+      grid-template-columns: 1fr 1fr;
+      column-gap: var(--spine);
+    }
+    .book__source .sheet:nth-child(-n + 2) {
+      display: block;
+    }
+    .book.is-ready .book__spread {
+      aspect-ratio: 3 / 2;
+      grid-template-columns: 1fr var(--spine) 1fr;
+    }
+    .book__board--left {
+      display: block;
+      grid-column: 1;
+    }
+    .book__spine {
+      display: block;
+      grid-column: 2;
+      z-index: 3;
+      background: linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--ink) 22%, transparent),
+        color-mix(in srgb, var(--ink) 5%, transparent) 42%,
+        color-mix(in srgb, var(--ink) 16%, transparent)
+      );
+    }
+    .book__board--right {
+      grid-column: 3;
+    }
+    .book__leaf.is-forward {
+      left: auto;
+      right: 0;
+      width: calc((100% - var(--spine)) / 2);
+      transform-origin: left center;
+    }
+    .book__leaf.is-back {
+      left: 0;
+      width: calc((100% - var(--spine)) / 2);
+      transform-origin: right center;
+    }
+    .book__board--right .sheet::before,
+    .book__face .sheet::before {
+      content: '';
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 18%;
+      pointer-events: none;
+      background: linear-gradient(90deg, color-mix(in srgb, var(--ink) 10%, transparent), transparent);
+    }
+    .book__board--left .sheet::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 0 auto;
+      width: 18%;
+      pointer-events: none;
+      background: linear-gradient(270deg, color-mix(in srgb, var(--ink) 10%, transparent), transparent);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .book__leaf {
+      transition: none !important;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-book]').forEach((book) => {
+    const scene = book.querySelector<HTMLElement>('.book__scene');
+    const spread = book.querySelector<HTMLElement>('[data-spread]');
+    const leaf = book.querySelector<HTMLElement>('[data-leaf]');
+    const front = book.querySelector<HTMLElement>('[data-face="front"]');
+    const back = book.querySelector<HTMLElement>('[data-face="back"]');
+    const left = book.querySelector<HTMLElement>('[data-board="left"]');
+    const right = book.querySelector<HTMLElement>('[data-board="right"]');
+    const source = book.querySelector<HTMLElement>('.book__source');
+    const status = book.querySelector<HTMLElement>('[data-status]');
+    const captionOut = book.querySelector<HTMLElement>('[data-caption-out]');
+    const prevBtn = book.querySelector<HTMLButtonElement>('[data-book-prev]');
+    const nextBtn = book.querySelector<HTMLButtonElement>('[data-book-next]');
+    if (!scene || !spread || !leaf || !front || !back || !left || !right || !source || !status || !captionOut || !prevBtn || !nextBtn) return;
+
+    const sheets = Array.from(book.querySelectorAll<HTMLElement>('[data-sheet]'));
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const wide = window.matchMedia('(min-width: 48rem)');
+    let index = 0;
+    let busy = false;
+    let turnToken = 0;
+    let dragDir = 0;
+    let resisting = false;
+    let pointerId = -1;
+    let startX = 0;
+    let lastX = 0;
+    let lastT = 0;
+    let velocity = 0;
+    let moved = false;
+
+    const spreadMode = () => wide.matches;
+    const maxIndex = () => {
+      const last = sheets.length - 1;
+      if (last < 0) return 0;
+      if (!spreadMode()) return last;
+      return last - (last % 2);
+    };
+    const pad = (n: number) => String(n).padStart(2, '0');
+
+    const setAngle = (angle: number) => {
+      leaf.style.transform = `rotateY(${angle}deg)`;
+      leaf.style.setProperty('--p', String(Math.min(1, Math.abs(angle) / 180)));
+    };
+
+    const updateChrome = () => {
+      const total = sheets.length;
+      const two = spreadMode() && !!sheets[index + 1];
+      const from = index + 1;
+      const to = two ? index + 2 : from;
+      status.textContent = two ? `Pages ${pad(from)}\u2013${pad(to)} / ${pad(total)}` : `Page ${pad(from)} / ${pad(total)}`;
+      prevBtn.disabled = index <= 0;
+      nextBtn.disabled = index >= maxIndex();
+      const captions = [sheets[index]?.dataset.caption, two ? sheets[index + 1]?.dataset.caption : '']
+        .filter((text): text is string => !!text);
+      captionOut.textContent = captions.join(' \u00b7 ');
+      captionOut.hidden = captions.length === 0;
+    };
+
+    const park = (sheet: HTMLElement | undefined, slot: HTMLElement) => {
+      if (sheet) slot.append(sheet);
+    };
+
+    const settle = () => {
+      busy = false;
+      dragDir = 0;
+      resisting = false;
+      leaf.hidden = true;
+      leaf.classList.remove('is-forward', 'is-back');
+      leaf.style.transition = 'none';
+      setAngle(0);
+      front.replaceChildren();
+      back.replaceChildren();
+      left.replaceChildren();
+      right.replaceChildren();
+      if (spreadMode()) {
+        park(sheets[index], left);
+        park(sheets[index + 1], right);
+      } else {
+        park(sheets[index], right);
+      }
+      for (const sheet of sheets) {
+        if (!left.contains(sheet) && !right.contains(sheet)) source.append(sheet);
+      }
+      scene.style.transform = '';
+      updateChrome();
+    };
+
+    const layoutTurn = (dir: number) => {
+      leaf.hidden = false;
+      leaf.classList.remove('is-forward', 'is-back');
+      leaf.classList.add(dir === 1 ? 'is-forward' : 'is-back');
+      front.replaceChildren();
+      back.replaceChildren();
+      if (spreadMode() && dir === 1) {
+        park(sheets[index + 1], front);
+        park(sheets[index + 2], back);
+        right.replaceChildren();
+        park(sheets[index + 3], right);
+      } else if (spreadMode() && dir === -1) {
+        park(sheets[index], front);
+        park(sheets[index - 1], back);
+        left.replaceChildren();
+        park(sheets[index - 2], left);
+      } else if (dir === 1) {
+        park(sheets[index], front);
+        park(sheets[index + 1], back);
+        right.replaceChildren();
+      } else {
+        park(sheets[index], front);
+        park(sheets[index - 1], back);
+        right.replaceChildren();
+      }
+      leaf.style.transition = 'none';
+      setAngle(0);
+    };
+
+    const stepTo = (dir: number) => {
+      const amount = spreadMode() ? 2 : 1;
+      index = Math.max(0, Math.min(maxIndex(), index + dir * amount));
+    };
+
+    const animateTo = (angle: number, done: () => void) => {
+      const token = ++turnToken;
+      if (motion.matches) {
+        done();
+        return;
+      }
+      let finished = false;
+      const finish = () => {
+        if (finished || token !== turnToken) return;
+        finished = true;
+        leaf.removeEventListener('transitionend', onEnd);
+        done();
+      };
+      const onEnd = (event: TransitionEvent) => {
+        if (event.target !== leaf || event.propertyName !== 'transform') return;
+        finish();
+      };
+      leaf.style.transition = 'transform .48s cubic-bezier(.2, .65, .2, 1)';
+      leaf.addEventListener('transitionend', onEnd);
+      requestAnimationFrame(() => setAngle(angle));
+      window.setTimeout(finish, 700);
+    };
+
+    const turn = (dir: number) => {
+      if (busy) return;
+      if (dir === 1 && index >= maxIndex()) return;
+      if (dir === -1 && index <= 0) return;
+      if (motion.matches) {
+        stepTo(dir);
+        settle();
+        return;
+      }
+      busy = true;
+      layoutTurn(dir);
+      leaf.getBoundingClientRect();
+      animateTo(dir === 1 ? -180 : 180, () => {
+        stepTo(dir);
+        settle();
+      });
+    };
+
+    const releaseRubber = () => {
+      scene.style.transition = 'transform .35s ease';
+      scene.style.transform = '';
+      const clear = () => {
+        scene.style.transition = '';
+      };
+      scene.addEventListener('transitionend', clear, { once: true });
+      window.setTimeout(clear, 400);
+      resisting = false;
+    };
+
+    scene.addEventListener('pointerdown', (event) => {
+      if (event.button !== 0 || busy || pointerId !== -1) return;
+      pointerId = event.pointerId;
+      scene.setPointerCapture(event.pointerId);
+      startX = lastX = event.clientX;
+      lastT = performance.now();
+      velocity = 0;
+      moved = false;
+      dragDir = 0;
+      resisting = false;
+      scene.classList.add('is-dragging');
+    });
+
+    scene.addEventListener('pointermove', (event) => {
+      if (event.pointerId !== pointerId) return;
+      const now = performance.now();
+      const dt = now - lastT;
+      if (dt > 0) velocity = (event.clientX - lastX) / dt;
+      lastX = event.clientX;
+      lastT = now;
+      const dx = event.clientX - startX;
+      if (Math.abs(dx) > 6) moved = true;
+      if (motion.matches) return;
+
+      if (!dragDir && !resisting && Math.abs(dx) > 10) {
+        const dir = dx < 0 ? 1 : -1;
+        const can = dir === 1 ? index < maxIndex() : index > 0;
+        if (!can) resisting = true;
+        else {
+          dragDir = dir;
+          busy = true;
+          layoutTurn(dir);
+        }
+      }
+      if (dragDir) {
+        const width = Math.max(1, leaf.offsetWidth);
+        const delta = Math.max(0, dragDir === 1 ? -dx : dx);
+        const progress = Math.min(1, delta / width);
+        leaf.style.transition = 'none';
+        setAngle(dragDir === 1 ? -180 * progress : 180 * progress);
+      } else if (resisting) {
+        const shift = Math.max(-28, Math.min(28, dx * 0.12));
+        scene.style.transform = `translateX(${shift}px)`;
+      }
+    });
+
+    const endPointer = (event: PointerEvent) => {
+      if (event.pointerId !== pointerId) return;
+      pointerId = -1;
+      scene.classList.remove('is-dragging');
+      const dx = event.clientX - startX;
+
+      if (!moved) {
+        const rect = scene.getBoundingClientRect();
+        const x = event.clientX - rect.left;
+        const edge = spreadMode() ? rect.width * 0.25 : rect.width * 0.5;
+        scene.focus({ preventScroll: true });
+        if (x < edge) turn(-1);
+        else if (x > rect.width - edge) turn(1);
+        return;
+      }
+
+      if (motion.matches) {
+        if (Math.abs(dx) > 48) turn(dx < 0 ? 1 : -1);
+        return;
+      }
+
+      if (resisting) {
+        releaseRubber();
+        return;
+      }
+      if (!dragDir) return;
+
+      const width = Math.max(1, leaf.offsetWidth);
+      const delta = Math.max(0, dragDir === 1 ? -dx : dx);
+      const progress = Math.min(1, delta / width);
+      const flicked = Math.abs(dx) > 48 && (dragDir === 1 ? velocity < -0.4 : velocity > 0.4);
+      const dir = dragDir;
+      if (progress > 0.2 || flicked) {
+        animateTo(dir === 1 ? -180 : 180, () => {
+          stepTo(dir);
+          settle();
+        });
+      } else {
+        animateTo(0, () => settle());
+      }
+    };
+
+    scene.addEventListener('pointerup', endPointer);
+    scene.addEventListener('pointercancel', endPointer);
+
+    prevBtn.addEventListener('click', () => turn(-1));
+    nextBtn.addEventListener('click', () => turn(1));
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      if (event.altKey || event.metaKey || event.ctrlKey) return;
+      const target = event.target;
+      if (target instanceof HTMLElement && target !== document.body && !book.contains(target)) return;
+      event.preventDefault();
+      turn(event.key === 'ArrowRight' ? 1 : -1);
+    });
+
+    wide.addEventListener('change', () => {
+      turnToken += 1;
+      if (spreadMode()) index -= index % 2;
+      if (index > maxIndex()) index = maxIndex();
+      settle();
+    });
+
+    settle();
+    book.classList.add('is-ready');
+  });
+</script>
