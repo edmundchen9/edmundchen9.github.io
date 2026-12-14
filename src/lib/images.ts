@@ -2,7 +2,7 @@ import type { ImageMetadata } from 'astro';
 
 /**
  * Every image under src/assets is discoverable by its path relative to that
- * folder, e.g. "work/yelp-cover.png". This is what makes placeholders
+ * folder, e.g. "work/yelp_cover.png". This is what makes placeholders
  * self-healing: drop a real file at the expected path and it replaces the
  * placeholder on the next build, with no code changes.
  */

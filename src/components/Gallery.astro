@@ -173,8 +173,11 @@ const items = await Promise.all(
     letter-spacing: 0.08em;
     text-transform: uppercase;
   }
-  .lightbox__btn:hover {
+  .lightbox__btn {
     color: var(--accent);
+  }
+  .lightbox__btn:hover {
+    color: var(--accent-hover);
   }
   .lightbox__stage {
     min-height: 0;
@@ -231,8 +234,11 @@ const items = await Promise.all(
     padding: 0.75rem;
     line-height: 1;
   }
-  .lightbox__nav:hover {
+  .lightbox__nav {
     color: var(--accent);
+  }
+  .lightbox__nav:hover {
+    color: var(--accent-hover);
   }
 
   :global(body:has(dialog[open])) {

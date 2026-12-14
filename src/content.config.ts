@@ -29,7 +29,7 @@ const work = defineCollection({
 /**
  * A set of photographs. Used by both the Photography and Fashion sections.
  *
- * Real images: drop files into src/assets/<collection>/<id>/ (e.g. 01-kyoto.jpg).
+ * Real images: drop files into src/assets/<collection>/<id>/ (e.g. 01_kyoto.jpg).
  * Until then, `plates` describes the placeholders to draw.
  */
 const galleryShape = {

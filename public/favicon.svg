@@ -1,1 +1,14 @@
-<?xml version="1.0" encoding="UTF-8"?><svg id="Layer_4" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 167.7 141.12"><image width="32" height="32" transform="translate(140.07 31.8) scale(.24)" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAdCAYAAAC9pNwMAAAACXBIWXMAAC4jAAAuIwF4pT92AAABgUlEQVRIic3Uv07DMBAG8O/OTgDxJLxAJYRgqJgRKxvv0AWExMSAkJgY2ZEYGHkBkEDihWjk2IfsNhXQxrT54/ItcZSefz47DWGa59eR5FJCi4UWByUOOQy27Sc2bYENMdhyBrkUyEyJ/PhlVtskuqoplQLsZEwQKJmMDWfhqq1AyEKVrjWKCn56OxevCjGMMEAaigGxfiWCncOH1tAc/Ph+IRAHAaFghYwImS1giLE/vO8crMKGFEpiFKTDFiNsr8bw4K431Ec7eJTAU9RrR3s3vaIBLplBnnMOlgRj9G6GsIQNFjj/ZkPjZPcqiawNUeg4Y4fTwWWadn3H/mj96ZaUzAzRjngyEpcUZpl+oWYLSJTw5arwPnL9cTs3+9lgRHpMOmmnVbQRtRY47cHWwYvOo01i8/2PjtFh13Xz+Dd6IdwFvkx97VY3xWN1VbdRuAm+yu9p2YLvq20C/q6f3XT9V4qhP+A+8NguLXzQxQJiaC3cFv8LjcKrLmIZbP0B8AUWKaJ7JjsVWAAAAABJRU5ErkJggg=="/><image width="21" height="27" transform="translate(140.07 33) scale(.24)" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABMAAAAYCAYAAAAYl8YPAAAACXBIWXMAAC4jAAAuIwF4pT92AAABiUlEQVQ4ja2UsU7DMBCG/zs7oWXmOdhasbCwITGx8wAwISFEJQbEVkCVeIQ+ARMLEwMSQ/sSvAOq0jSJD9lxopamJYn4pSS2cv7y3/liQgt9vZ1KRxKwADEH6JoF9o5fSbeBxaoDIxqBSfM555h2MNYwwkigYIjtvT3MkMKMAuwiRkoMSF4tbgr6eL+Qb+q68ZxDB058tRrDYpUvTKCxQIBENPaPxs5a4zRjDpGCoX2ddvwmNHb28jkQASGzGwB2V7GTjZ3NOQBDoI1BpEMoAyiTlO9VXdB4ci8ihAVpEAQAuefJ4ahs/NrOImiEbFytIoQQsEt0WbVq9jwdSkwKKZGr00wFMLa9fsXVciY+pcj5ytzYOjs7uFv5t/+EjaaPIh5nsdZh/oFsLXZrmg/TJ0lBfnHuEH5+3r9dO3E2woaTkYhwmaZZgl72BpVHVyXMgoqxBWa+GbIlaJVoE6QymAxuetcbaVQHUmjQv9p6MtN/gVCnNepACm1tjSagrbCmIKuVNNsASgH4ASBskDXJ6fy0AAAAAElFTkSuQmCC"/></svg>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_4" data-name="Layer 4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 167.7 141.12">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: none;
+        stroke: #6b7e62;
+        stroke-miterlimit: 10;
+      }
+    </style>
+  </defs>
+  <path class="cls-1" d="M147.25,35.74c-.02,1.76-1.46,3.18-3.22,3.18s-3.22-1.44-3.22-3.22c0-1.78,1.44-3.22,3.22-3.22"/>
+  <path class="cls-1" d="M144.6,33.04c0,3.27-1.92,5.92-4.29,5.92-.02,0-.04,0-.05,0"/>
+</svg>

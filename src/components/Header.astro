@@ -107,9 +107,6 @@ const isCurrent = (href: string) => path === href || path.startsWith(href);
     text-decoration: none;
     border-bottom: 1px solid transparent;
   }
-  .site-nav a:hover {
-    color: var(--accent);
-  }
   .site-nav a[aria-current='page'] {
     border-bottom-color: currentColor;
   }
@@ -153,7 +150,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(href);
     margin-right: -0.4rem;
   }
   .theme-toggle:hover {
-    color: var(--accent);
+    color: var(--ink);
   }
 
   .menu-toggle {

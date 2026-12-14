@@ -9,7 +9,8 @@
   --ink: #1c1a17;
   --ink-soft: #5b564d;
   --rule: #cfc7b8;
-  --accent: #8a3b2c;
+  --accent: #6b7e62;
+  --accent-hover: #52634b;
   --on-accent: #f4f0e8;
 
   /* Type */
@@ -38,8 +39,9 @@
   --ink: #ece6da;
   --ink-soft: #a8a191;
   --rule: #38342b;
-  --accent: #dc9078;
-  --on-accent: #15130f;
+  --accent: #6b7e62;
+  --accent-hover: #52634b;
+  --on-accent: #f4f0e8;
   color-scheme: dark;
 }
 
@@ -141,7 +143,6 @@ a {
 
 a:hover {
   text-decoration-color: currentColor;
-  color: var(--accent);
 }
 
 :focus-visible {
@@ -271,28 +272,20 @@ main:focus {
   align-items: center;
   gap: 0.5em;
   padding: 0.7em 1.2em;
-  border: 1px solid var(--ink);
-  background: transparent;
-  color: var(--ink);
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
   font-weight: 500;
   font-size: var(--step--1);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   text-decoration: none;
   cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 .button:hover {
-  background: var(--ink);
-  color: var(--paper);
-}
-.button--solid {
-  background: var(--ink);
-  color: var(--paper);
-}
-.button--solid:hover {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
   color: var(--on-accent);
 }
 

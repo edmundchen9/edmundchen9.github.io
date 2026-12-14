@@ -5,7 +5,7 @@ export const site = {
     'Portfolio of Edmund Chen, a product designer and full-stack developer in Fairfax, VA. Case studies in UX and product design, plus photography and fashion work.',
   email: 'edmundchendesign@gmail.com',
   location: 'Fairfax, VA',
-  resume: '/Edmund-Chen-Resume.pdf',
+  resume: '/Edmund_Chen_Resume.pdf',
   social: {
     linkedin: 'https://www.linkedin.com/in/edmundchen9/',
     github: 'https://github.com/edmundchen9',
