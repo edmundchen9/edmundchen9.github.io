@@ -38,6 +38,9 @@ const galleryShape = {
   description: z.string().optional(),
   location: z.string().optional(),
   date: z.string().optional(),
+  director: z.string().optional(),
+  /** Commercial format, shown as Type. */
+  medium: z.string().optional(),
   camera: z.string().optional(),
   lens: z.string().optional(),
   software: z.string().optional(),
@@ -45,11 +48,19 @@ const galleryShape = {
   group: z.string().optional(),
   /** Alt text for the cover/plates when real images are added. */
   alt: z.string().optional(),
+  /** 1-based plate used as the series cover. Defaults to the first photo. */
+  cover: z.number().int().positive().optional(),
+  /** Crop anchor for the series cover, e.g. "center 12%". */
+  coverPosition: z.string().optional(),
+  /** Extra zoom on the series cover. 1 keeps the normal crop. */
+  coverScale: z.number().positive().optional(),
   plates: z
     .array(
       z.object({
         ratio: z.string().default('4 / 5'),
         caption: z.string().optional(),
+        /** Take the whole row so later plates can pair beside each other. */
+        wide: z.boolean().optional(),
       }),
     )
     .default([]),

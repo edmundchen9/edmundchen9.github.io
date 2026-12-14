@@ -6,11 +6,15 @@ interface Props {
   /** Small label at the top right. */
   folioRight?: string;
   tag?: 'h1' | 'p';
+  /** Smaller italic title, used on zine pages. */
+  quiet?: boolean;
+  /** Skip the page-width wrapper when a parent already provides it. */
+  plain?: boolean;
 }
-const { title, folio, folioRight } = Astro.props;
+const { title, folio, folioRight, quiet = false, plain = false } = Astro.props;
 ---
 
-<header class="page-header wrap">
+<header class:list={['page-header', { wrap: !plain, 'page-header--quiet': quiet }]}>
   {
     (folio || folioRight) && (
       <div class="page-header__folio caption">

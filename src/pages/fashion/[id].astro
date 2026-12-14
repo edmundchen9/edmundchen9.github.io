@@ -2,10 +2,14 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import GalleryDetail from '../../components/GalleryDetail.astro';
+import DigitalsBoard from '../../components/DigitalsBoard.astro';
+import WorkBoard from '../../components/WorkBoard.astro';
 import { getPlates, usesBook } from '../../lib/gallery';
 
 export async function getStaticPaths() {
-  const all = (await getCollection('fashion')).sort((a, b) => a.data.order - b.data.order);
+  const all = (await getCollection('fashion'))
+    .filter((entry) => entry.data.group !== 'commercial')
+    .sort((a, b) => a.data.order - b.data.order);
   return all.map((entry, i) => ({
     params: { id: entry.id },
     props: { entry, prev: all[i - 1], next: all[i + 1], position: i + 1, total: all.length },
@@ -33,5 +37,8 @@ const link = (e?: typeof entry) => (e ? { href: `/fashion/${e.id}/`, title: e.da
     backLabel="All fashion"
     columns={3}
     view={usesBook(entry) ? 'book' : 'grid'}
-  />
+  >
+    {entry.id === 'digitals' && <DigitalsBoard />}
+    {entry.id === 'work' && <WorkBoard />}
+  </GalleryDetail>
 </BaseLayout>

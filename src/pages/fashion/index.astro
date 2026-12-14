@@ -1,5 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import portrait from '../../assets/fashion/intro-longcoat.jpg';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import SeriesCard from '../../components/SeriesCard.astro';
@@ -20,22 +22,29 @@ let counter = 0;
   title="Fashion"
   description="Fashion work by Edmund Chen: commercial and print modeling, editorial travel stories and the StylEd series shot across Japan."
 >
-  <PageHeader title="Fashion" folio="Editorial and commercial" folioRight="Model and editor">
-    Commercial and print model, signed with Powerhouse Agency in New York. I also shoot and edit my own editorials.
-  </PageHeader>
+  <div class="wrap intro">
+    <div>
+      <PageHeader title="Fashion" folio="Editorial and commercial" folioRight="Model and editor" plain>
+        Commercial and print model, signed with Powerhouse Agency in New York. I also shoot and edit my own editorials.
+      </PageHeader>
 
-  <div class="wrap bio">
-    <p class="prose">
-      I love showing off apparel and other products, and I bring good energy to every shoot. Whether
-      it's the latest trends or timeless classics, I want to represent them with confidence and
-      authenticity. I'm looking for lasting working relationships and opportunities that push me
-      out of my comfort zone.
-    </p>
-    <p class="bio__links">
-      <a class="link-arrow" href={`mailto:${site.email}`}>Book or enquire</a>
-      <a class="link-arrow" href={site.social.instagram} target="_blank" rel="noopener">Instagram</a>
-      <a class="link-arrow" href={site.social.tiktok} target="_blank" rel="noopener">TikTok</a>
-    </p>
+      <div class="bio">
+        <p class="prose">
+          I love showing off apparel and other products, and I bring good energy to every shoot. Whether
+          it's the latest trends or timeless classics, I want to represent them with confidence and
+          authenticity. I'm looking for lasting working relationships and opportunities that push me
+          out of my comfort zone.
+        </p>
+        <p class="bio__links">
+          <a class="link-arrow" href={`mailto:${site.email}`}>Book or enquire</a>
+          <a class="link-arrow" href={site.social.instagram} target="_blank" rel="noopener">Instagram</a>
+          <a class="link-arrow" href={site.social.tiktok} target="_blank" rel="noopener">TikTok</a>
+        </p>
+      </div>
+    </div>
+    <figure class="intro__photo">
+      <Image src={portrait} alt="Edmund Chen seated on a stool in a camel overcoat, brown sweater, and white trousers" widths={[480, 720, 960]} sizes="(min-width: 54rem) 28rem, 100vw" />
+    </figure>
   </div>
 
   {
@@ -48,7 +57,14 @@ let counter = 0;
         <ul class="group__grid">
           {group.entries.map((entry) => (
             <li class="reveal">
-              <SeriesCard entry={entry} href={`/fashion/${entry.id}/`} cover={covers.get(entry.id)} index={counter++} />
+              <SeriesCard
+                entry={entry}
+                href={`/fashion/${entry.id}/`}
+                cover={covers.get(entry.id)}
+                index={counter++}
+                position={entry.data.coverPosition}
+                scale={entry.data.coverScale}
+              />
             </li>
           ))}
         </ul>
@@ -58,10 +74,26 @@ let counter = 0;
 </BaseLayout>
 
 <style>
+  .intro {
+    display: grid;
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: end;
+    padding-bottom: clamp(2.5rem, 6vw, 4.5rem);
+  }
+  .intro :global(.page-header) {
+    padding-bottom: clamp(1.25rem, 3vw, 2rem);
+  }
+  .intro__photo {
+    margin: 0;
+  }
+  .intro__photo :global(img) {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
   .bio {
     display: grid;
     gap: 1.5rem;
-    padding-bottom: clamp(2rem, 5vw, 3.5rem);
   }
   .bio__links {
     display: flex;
@@ -91,10 +123,15 @@ let counter = 0;
     padding: 0;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(1.5rem, 4vw, 2.5rem) clamp(0.75rem, 2vw, 1.5rem);
+    gap: clamp(1.75rem, 4vw, 2.75rem) clamp(1.35rem, 2.4vw, 2.15rem);
+    overflow: visible;
   }
 
   @media (min-width: 54rem) {
+    .intro {
+      grid-template-columns: minmax(0, 1.35fr) minmax(16rem, 0.7fr);
+      gap: clamp(2.5rem, 5vw, 4.5rem);
+    }
     .group {
       grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
       gap: clamp(2rem, 5vw, 4rem);

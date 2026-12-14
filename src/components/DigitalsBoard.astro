@@ -1,0 +1,211 @@
+---
+import { Image } from 'astro:assets';
+import smile from '../assets/fashion/digitals/01.png';
+import bamboo from '../assets/fashion/digitals/02.jpg';
+import stripes from '../assets/fashion/digitals/03.jpg';
+import cardigan from '../assets/fashion/digitals/04.jpg';
+import suit from '../assets/fashion/digitals/05.jpg';
+import workout from '../assets/fashion/digitals/06.jpg';
+import vest from '../assets/fashion/digitals/07.jpg';
+import tee from '../assets/fashion/digitals/08.jpg';
+import sweater from '../assets/fashion/digitals/09.jpg';
+import coat from '../assets/fashion/digitals/10.jpg';
+import crossbody from '../assets/fashion/digitals/11.jpg';
+import jacket from '../assets/fashion/digitals/12.jpg';
+import denim from '../assets/fashion/digitals/13.jpg';
+import olive from '../assets/fashion/digitals/14.jpg';
+import yellow from '../assets/fashion/digitals/15.jpg';
+
+const appearance = [
+  ['Age', '24'],
+  ['Ethnicity', 'East Asian'],
+  ['Build', 'Athletic/Toned'],
+  ['Hair', 'Black'],
+  ['Eyes', 'Black'],
+  ['Glasses', 'Yes'],
+  ['Contacts', 'Yes'],
+];
+
+const measurements = [
+  ['Height', `5'10"`],
+  ['Weight', '165 lb'],
+  ['Suit', '40R'],
+  ['Chest', '38.5"'],
+  ['Inseam', '30.5"'],
+  ['Waist', '29.0"'],
+  ['Hips', '38.0"'],
+  ['Shoes', '10.5'],
+  ['Collar', '15.0"'],
+];
+
+const smiles = [
+  { src: smile, alt: 'Smiling headshot in a white collared shirt', position: 'center 32%' },
+  { src: bamboo, alt: 'Smiling headshot in a patterned yukata, bamboo forest behind', position: 'center 58%' },
+  { src: stripes, alt: 'Smiling headshot in a green striped t-shirt', position: 'center 16%' },
+];
+
+const body = [
+  { src: cardigan, alt: 'Seated full-length portrait in a gray cardigan and white turtleneck' },
+  { src: suit, alt: 'Standing portrait in a gray suit and pink tie, arms crossed' },
+  { src: workout, alt: 'Portrait in a black compression shirt, hands on hips' },
+];
+
+const quiet = [
+  { src: vest, alt: 'Headshot without a smile, gray vest and pink tie', position: 'center 22%' },
+  { src: tee, alt: 'Headshot without a smile, white t-shirt in profile', position: 'center 28%' },
+  { src: sweater, alt: 'Headshot without a smile, black sweater in profile', position: 'center 24%' },
+];
+
+const casual = [
+  { src: coat, alt: 'Seated portrait in a camel overcoat' },
+  { src: crossbody, alt: 'Standing portrait in a white t-shirt and black cargo pants' },
+  { src: jacket, alt: 'Portrait pulling on an olive jacket' },
+  { src: denim, alt: 'Standing portrait in a denim jacket with a canvas tote' },
+  { src: olive, alt: 'Full-length portrait in an olive shirt and light trousers' },
+  { src: yellow, alt: 'Portrait in a yellow short-sleeve shirt and jeans' },
+];
+---
+
+<div class="board">
+  <div class="stats">
+    <section>
+      <h2>Appearance</h2>
+      <dl>
+        {appearance.map(([label, value]) => (
+          <div>
+            <dt>{label}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+    <section>
+      <h2>Measurements</h2>
+      <dl>
+        {measurements.map(([label, value]) => (
+          <div>
+            <dt>{label}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  </div>
+
+  <section class="set">
+    <h2 class="caption">Headshot</h2>
+    <ul class="shots">
+      {smiles.map((shot) => (
+        <li class="frame frame--head">
+          <Image src={shot.src} alt={shot.alt} style={`object-position: ${shot.position}`} widths={[360, 640]} sizes="(min-width: 40rem) 14rem, 30vw" />
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="set">
+    <h2 class="caption">Body</h2>
+    <ul class="shots">
+      {body.map((shot) => (
+        <li class="frame frame--body">
+          <Image src={shot.src} alt={shot.alt} widths={[360, 640]} sizes="(min-width: 40rem) 14rem, 30vw" />
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="set">
+    <h2 class="caption">No smile</h2>
+    <ul class="shots">
+      {quiet.map((shot) => (
+        <li class="frame frame--head">
+          <Image src={shot.src} alt={shot.alt} style={`object-position: ${shot.position}`} widths={[360, 640]} sizes="(min-width: 40rem) 14rem, 30vw" />
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="set">
+    <h2 class="caption">Body</h2>
+    <ul class="shots">
+      {casual.map((shot) => (
+        <li class="frame frame--body">
+          <Image src={shot.src} alt={shot.alt} widths={[360, 640]} sizes="(min-width: 40rem) 14rem, 30vw" />
+        </li>
+      ))}
+    </ul>
+  </section>
+</div>
+
+<style>
+  .board {
+    display: grid;
+    gap: clamp(1.75rem, 4vw, 2.75rem);
+    max-width: 46rem;
+    margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
+  }
+
+  .stats {
+    display: grid;
+    gap: 1.5rem 2.5rem;
+  }
+  .stats h2 {
+    font-size: 0.95rem;
+    font-weight: 650;
+    margin: 0 0 0.35rem;
+  }
+  .stats dl {
+    margin: 0;
+  }
+  .stats div {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr;
+    gap: 0.75rem;
+    padding: 0.28rem 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.875rem;
+  }
+  .stats dt,
+  .stats dd {
+    margin: 0;
+  }
+  .stats dd {
+    text-align: right;
+  }
+
+  .set {
+    display: grid;
+    gap: 0.55rem;
+  }
+  .shots {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.7rem;
+  }
+  .frame {
+    overflow: hidden;
+    border-radius: 0.75rem;
+    background: color-mix(in srgb, var(--ink) 5%, var(--paper));
+  }
+  .frame--head {
+    aspect-ratio: 1;
+  }
+  .frame--body {
+    aspect-ratio: 3 / 4;
+  }
+  .frame :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  @media (min-width: 40rem) {
+    .stats {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

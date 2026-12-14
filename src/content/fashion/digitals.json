@@ -4,19 +4,22 @@
   "group": "modeling",
   "description": "Aspiring commercial and catalog model.",
   "location": "Washington, D.C.",
+  "cover": 1,
+  "coverPosition": "47% 23%",
+  "coverScale": 2.5,
   "plates": [
     {
-      "ratio": "3 / 4",
+      "ratio": "4 / 5",
       "caption": "No smile"
     },
     {
-      "ratio": "3 / 4"
+      "ratio": "4 / 5"
     },
     {
-      "ratio": "3 / 4"
+      "ratio": "4 / 5"
     },
     {
-      "ratio": "3 / 4"
+      "ratio": "4 / 5"
     }
   ]
 }

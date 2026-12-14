@@ -62,13 +62,13 @@ const total = String(pages.length).padStart(2, '0');
 
 <style>
   .book {
-    --spine: 14px;
-    --book-h: min(62dvh, calc(100dvh - var(--header-h) - 8.5rem));
+    --spine: 0px;
+    --book-h: min(76dvh, calc(100dvh - var(--header-h) - 6.5rem));
     margin-top: clamp(0.5rem, 2vw, 1.5rem);
   }
 
   .book__scene {
-    width: min(100%, calc(var(--book-h) * 0.75));
+    width: min(100%, calc(var(--book-h) * 0.8));
     margin-inline: auto;
     cursor: grab;
     touch-action: pan-y;
@@ -86,7 +86,7 @@ const total = String(pages.length).padStart(2, '0');
   .book__spread {
     position: relative;
     display: none;
-    aspect-ratio: 3 / 4;
+    aspect-ratio: 4 / 5;
     perspective: 2400px;
     background: color-mix(in srgb, var(--ink) 5%, var(--paper));
     box-shadow:
@@ -167,17 +167,12 @@ const total = String(pages.length).padStart(2, '0');
   .sheet__frame {
     width: 100%;
     height: 100%;
-    display: grid;
-    place-items: center;
-    padding: clamp(0.4rem, 1.2vw, 0.85rem);
-    padding-bottom: 1.6rem;
   }
   .sheet img {
-    max-width: 100%;
-    max-height: 100%;
-    width: auto;
-    height: auto;
+    width: 100%;
+    height: 100%;
     object-fit: contain;
+    display: block;
   }
   .sheet__placeholder {
     width: 100%;
@@ -211,18 +206,20 @@ const total = String(pages.length).padStart(2, '0');
     position: absolute;
     left: 0;
     right: 0;
-    bottom: 0.4rem;
+    bottom: 0.45rem;
+    z-index: 1;
     text-align: center;
     font-size: 0.6875rem;
     font-weight: 500;
     letter-spacing: 0.12em;
-    color: var(--ink-soft);
+    color: #fff;
+    text-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 55%, transparent);
   }
 
   /* Before the script runs, show the opening page (two pages on a wide screen). */
   .book__source {
     width: 100%;
-    aspect-ratio: 3 / 4;
+    aspect-ratio: 4 / 5;
     display: grid;
     box-shadow:
       0 1px 1px color-mix(in srgb, var(--ink) 6%, transparent),
@@ -275,19 +272,19 @@ const total = String(pages.length).padStart(2, '0');
 
   @media (min-width: 48rem) {
     .book__scene {
-      width: min(100%, calc(var(--book-h) * 1.5));
+      width: min(100%, calc(var(--book-h) * 1.6));
     }
     .book__source {
-      aspect-ratio: 3 / 2;
+      aspect-ratio: 8 / 5;
       grid-template-columns: 1fr 1fr;
-      column-gap: var(--spine);
     }
-    .book__source .sheet:nth-child(-n + 2) {
+    .book__source .sheet:first-child {
       display: block;
+      grid-column: 2;
     }
     .book.is-ready .book__spread {
-      aspect-ratio: 3 / 2;
-      grid-template-columns: 1fr var(--spine) 1fr;
+      aspect-ratio: 8 / 5;
+      grid-template-columns: 1fr 1fr;
     }
     .book__board--left {
       display: block;
@@ -295,27 +292,35 @@ const total = String(pages.length).padStart(2, '0');
     }
     .book__spine {
       display: block;
-      grid-column: 2;
-      z-index: 3;
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      z-index: 4;
+      width: 1.35rem;
+      transform: translateX(-50%);
+      pointer-events: none;
       background: linear-gradient(
         90deg,
-        color-mix(in srgb, var(--ink) 22%, transparent),
-        color-mix(in srgb, var(--ink) 5%, transparent) 42%,
-        color-mix(in srgb, var(--ink) 16%, transparent)
+        transparent,
+        color-mix(in srgb, var(--ink) 28%, transparent) 46%,
+        color-mix(in srgb, var(--ink) 8%, transparent) 50%,
+        color-mix(in srgb, var(--ink) 22%, transparent) 54%,
+        transparent
       );
     }
     .book__board--right {
-      grid-column: 3;
+      grid-column: 2;
     }
     .book__leaf.is-forward {
       left: auto;
       right: 0;
-      width: calc((100% - var(--spine)) / 2);
+      width: 50%;
       transform-origin: left center;
     }
     .book__leaf.is-back {
       left: 0;
-      width: calc((100% - var(--spine)) / 2);
+      width: 50%;
       transform-origin: right center;
     }
     .book__board--right .sheet::before,
@@ -323,17 +328,17 @@ const total = String(pages.length).padStart(2, '0');
       content: '';
       position: absolute;
       inset: 0 auto 0 0;
-      width: 18%;
+      width: 9%;
       pointer-events: none;
-      background: linear-gradient(90deg, color-mix(in srgb, var(--ink) 10%, transparent), transparent);
+      background: linear-gradient(90deg, color-mix(in srgb, var(--ink) 16%, transparent), transparent);
     }
     .book__board--left .sheet::before {
       content: '';
       position: absolute;
       inset: 0 0 0 auto;
-      width: 18%;
+      width: 9%;
       pointer-events: none;
-      background: linear-gradient(270deg, color-mix(in srgb, var(--ink) 10%, transparent), transparent);
+      background: linear-gradient(270deg, color-mix(in srgb, var(--ink) 16%, transparent), transparent);
     }
   }
 
@@ -376,12 +381,14 @@ const total = String(pages.length).padStart(2, '0');
     let moved = false;
 
     const spreadMode = () => wide.matches;
+    /** Cover opens on the right. Later spreads start on odd indexes. */
     const maxIndex = () => {
       const last = sheets.length - 1;
-      if (last < 0) return 0;
-      if (!spreadMode()) return last;
-      return last - (last % 2);
+      if (last <= 0 || !spreadMode()) return Math.max(0, last);
+      return last % 2 === 0 ? last - 1 : last;
     };
+    const rightOf = (at: number) => (at === 0 ? sheets[0] : sheets[at + 1]);
+    const leftOf = (at: number) => (at === 0 ? undefined : sheets[at]);
     const pad = (n: number) => String(n).padStart(2, '0');
 
     const setAngle = (angle: number) => {
@@ -391,14 +398,15 @@ const total = String(pages.length).padStart(2, '0');
 
     const updateChrome = () => {
       const total = sheets.length;
-      const two = spreadMode() && !!sheets[index + 1];
-      const from = index + 1;
+      const right = spreadMode() ? rightOf(index) : sheets[index];
+      const left = spreadMode() ? leftOf(index) : undefined;
+      const two = !!(left && right);
+      const from = index === 0 ? 1 : index + 1;
       const to = two ? index + 2 : from;
       status.textContent = two ? `Pages ${pad(from)}\u2013${pad(to)} / ${pad(total)}` : `Page ${pad(from)} / ${pad(total)}`;
       prevBtn.disabled = index <= 0;
       nextBtn.disabled = index >= maxIndex();
-      const captions = [sheets[index]?.dataset.caption, two ? sheets[index + 1]?.dataset.caption : '']
-        .filter((text): text is string => !!text);
+      const captions = [left?.dataset.caption, right?.dataset.caption].filter((text): text is string => !!text);
       captionOut.textContent = captions.join(' \u00b7 ');
       captionOut.hidden = captions.length === 0;
     };
@@ -420,8 +428,8 @@ const total = String(pages.length).padStart(2, '0');
       left.replaceChildren();
       right.replaceChildren();
       if (spreadMode()) {
-        park(sheets[index], left);
-        park(sheets[index + 1], right);
+        park(leftOf(index), left);
+        park(rightOf(index), right);
       } else {
         park(sheets[index], right);
       }
@@ -438,7 +446,12 @@ const total = String(pages.length).padStart(2, '0');
       leaf.classList.add(dir === 1 ? 'is-forward' : 'is-back');
       front.replaceChildren();
       back.replaceChildren();
-      if (spreadMode() && dir === 1) {
+      if (spreadMode() && dir === 1 && index === 0) {
+        park(sheets[0], front);
+        park(sheets[1], back);
+        right.replaceChildren();
+        park(sheets[2], right);
+      } else if (spreadMode() && dir === 1) {
         park(sheets[index + 1], front);
         park(sheets[index + 2], back);
         right.replaceChildren();
@@ -462,8 +475,13 @@ const total = String(pages.length).padStart(2, '0');
     };
 
     const stepTo = (dir: number) => {
-      const amount = spreadMode() ? 2 : 1;
-      index = Math.max(0, Math.min(maxIndex(), index + dir * amount));
+      if (!spreadMode()) {
+        index = Math.max(0, Math.min(maxIndex(), index + dir));
+        return;
+      }
+      if (dir === 1) index = index === 0 ? 1 : index + 2;
+      else index = index <= 1 ? 0 : index - 2;
+      index = Math.max(0, Math.min(maxIndex(), index));
     };
 
     const animateTo = (angle: number, done: () => void) => {

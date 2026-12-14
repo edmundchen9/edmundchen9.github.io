@@ -1,0 +1,90 @@
+---
+import { Image } from 'astro:assets';
+import lobby from '../assets/fashion/merriweather-district/01.png';
+import patio from '../assets/fashion/merriweather-district/02.png';
+import courtyard from '../assets/fashion/merriweather-district/03.png';
+import entrance from '../assets/fashion/merriweather-district/04.jpg';
+import campus from '../assets/fashion/merriweather-district/05.jpg';
+import floor from '../assets/fashion/meta-quest-3/01.png';
+import couch from '../assets/fashion/meta-quest-3/02.png';
+
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+
+const merriweather = [
+  { src: lobby, alt: 'Office lobby with a woman waiting by the elevators and a man on a call along the banquette' },
+  { src: patio, alt: 'Three people at a courtyard table, with another meeting behind them' },
+  { src: courtyard, alt: 'A meeting outdoors among the planters, seen from a nearby bench' },
+  { src: entrance, alt: 'Glass office entrance at 10490, with people crossing the plaza' },
+  { src: campus, alt: 'People walking the path in front of the glass office building' },
+];
+
+const quest = [
+  { src: floor, alt: 'Lying on the floor beside a laptop and a bowl of snacks, captioned You vs' },
+  { src: couch, alt: 'On the couch in a headset, reaching for snacks, captioned about the person they tell you not to worry about' },
+];
+---
+
+{
+  id === 'merriweather-district' && (
+    <div class="stack">
+      {merriweather.map((shot) => (
+        <Image src={shot.src} alt={shot.alt} widths={[800, 1400]} sizes="(min-width: 48rem) 48rem, 100vw" />
+      ))}
+    </div>
+  )
+}
+
+{
+  id === 'meta-quest-3' && (
+    <div class="quest">
+      <div class="quest__pair">
+        {quest.map((shot) => (
+          <Image src={shot.src} alt={shot.alt} widths={[640, 960]} sizes="(min-width: 40rem) 22rem, 100vw" />
+        ))}
+      </div>
+      <p>
+        <a class="link-arrow" href="https://www.instagram.com/p/DCUbOv4vb1y/?img_index=1" target="_blank" rel="noopener">
+          View on Instagram
+        </a>
+      </p>
+    </div>
+  )
+}
+
+<style>
+  .stack {
+    display: grid;
+    gap: 0.85rem;
+    max-width: 48rem;
+  }
+  .stack :global(img) {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .quest {
+    display: grid;
+    gap: 1rem;
+    max-width: 40rem;
+  }
+  .quest__pair {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .quest__pair :global(img) {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 0.75rem;
+  }
+  @media (min-width: 40rem) {
+    .quest__pair {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+    }
+  }
+</style>

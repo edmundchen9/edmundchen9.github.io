@@ -26,7 +26,7 @@ const items = await Promise.all(
   <ul class="gallery__grid">
     {
       items.map(({ plate, i, full, r }) => (
-        <li class="gallery__item reveal" style={`--r:${r}`}>
+        <li class:list={['gallery__item reveal', { 'gallery__item--wide': plate.wide }]} style={`--r:${r}`}>
           <button
             class="plate"
             type="button"
@@ -109,6 +109,9 @@ const items = await Promise.all(
   .gallery__item {
     flex: var(--r) 1 calc(var(--r) * var(--row-h));
     min-width: 0;
+  }
+  .gallery__item--wide {
+    flex: 1 0 100%;
   }
 
   .plate {

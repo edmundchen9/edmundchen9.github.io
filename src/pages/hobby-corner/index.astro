@@ -1,23 +1,26 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import Media from '../../components/Media.astro';
+import picnic from '../../assets/hobby/ogu-picnic.gif';
+import valorant from '../../assets/hobby/valorant-intros.gif';
+import yotsuba from '../../assets/hobby/yotsuba.gif';
+import urban from '../../assets/hobby/urban-sounds.jpg';
 
 // TODO: confirm this is the Mind Maze repo (ENGL 3500 final game).
 const mindMazeRepo = 'https://github.com/edmundchen9/LG-FinalGame';
 
-const interests = [
-  { title: 'Photography', note: '2021 \u2013 present', src: 'hobby/photography.jpg', href: '/photography/', ratio: '4 / 5' },
-  { title: 'Cooking', note: '2023 \u2013 present', src: 'hobby/cooking.jpg', ratio: '4 / 5' },
-  { title: 'Magazine and photo collages', src: 'hobby/collages.jpg', href: '/fashion/', ratio: '4 / 5' },
-  { title: 'Pixel art', src: 'hobby/pixel_art.png', ratio: '4 / 5' },
-  { title: 'Vectors and logos', src: 'hobby/vectors.png', ratio: '4 / 5' },
+const pixels = [
+  { src: picnic, title: 'Ogu picnic', alt: 'A white and yellow bird lying on a red picnic blanket, with a basket and the sun' },
+  { src: yotsuba, title: 'Yotsuba', alt: 'A green-haired character mid-shout' },
+  { src: valorant, title: 'Valorant intros', alt: 'A pixel-art character select on a road, with a Lock In button', wide: true },
 ];
 ---
 
 <BaseLayout
   title="Hobby Corner"
-  description="Side projects and things I make for fun: a Unity game, pixel art, vector logos, collages, photography and cooking."
+  description="Side projects and things I make for fun: a Unity game, pixel art, and vector logos."
 >
   <PageHeader title="Hobby Corner" folio="Side projects">
     The things I make when nobody asked me to.
@@ -25,11 +28,12 @@ const interests = [
 
   <section class="wrap feature" aria-labelledby="maze-h">
     <div class="feature__media reveal">
-      <Media src="hobby/mind_maze.png" alt="Mind Maze gameplay" label="Mind Maze, gameplay" ratio="16 / 10" tone={2} sizes="(min-width: 54rem) 700px, 100vw" />
+      <Media src="hobby/mind_maze.png" alt="Mind Maze title screen, with the start button and controls" label="Mind Maze title screen" sizes="(min-width: 54rem) 700px, 100vw" />
     </div>
     <div class="feature__text prose">
       <p class="caption">Video games</p>
       <h2 id="maze-h">Mind Maze</h2>
+      <p class="tool">Program used: Unity</p>
       <p>
         I made this game in Unity as my final project for ENGL 3500: Literary Games. The class looks
         at the role games play as a storytelling medium, and how playing an experience, rather than
@@ -40,28 +44,41 @@ const interests = [
     </div>
   </section>
 
-  <section class="section wrap" aria-labelledby="more-h">
-    <h2 id="more-h" class="more-title">And also</h2>
-    <ul class="grid">
+  <section class="wrap band" aria-labelledby="pixel-h">
+    <p class="caption">Pixel art</p>
+    <h2 id="pixel-h">Pixel art</h2>
+    <p class="tool">Program used: Aseprite</p>
+    <ul class="shots">
       {
-        interests.map((item, i) => (
-          <li class="reveal">
-            {item.href ? (
-              <a href={item.href}>
-                <Media src={item.src} alt="" label={item.title} ratio={item.ratio} tone={i} sizes="(min-width: 54rem) 300px, 50vw" />
-                <span class="grid__title">{item.title}</span>
-                {item.note && <span class="caption">{item.note}</span>}
-              </a>
-            ) : (
-              <div>
-                <Media src={item.src} alt="" label={item.title} ratio={item.ratio} tone={i} sizes="(min-width: 54rem) 300px, 50vw" />
-                <span class="grid__title">{item.title}</span>
-                {item.note && <span class="caption">{item.note}</span>}
-              </div>
-            )}
+        pixels.map((piece) => (
+          <li class:list={['reveal', { 'shots__wide': piece.wide }]}>
+            <figure>
+              <img src={piece.src.src} alt={piece.alt} width={piece.src.width} height={piece.src.height} />
+              <figcaption>{piece.title}</figcaption>
+            </figure>
           </li>
         ))
       }
+    </ul>
+  </section>
+
+  <section class="wrap band" aria-labelledby="vector-h">
+    <p class="caption">Vectors and logos</p>
+    <h2 id="vector-h">Vectors and logos</h2>
+    <p class="tool">Program used: Adobe Illustrator</p>
+    <ul class="marks">
+      <li class="reveal">
+        <figure>
+          <img class="mark" src="/favicon.svg" alt="Personal logo, two sage arcs" width="182" height="171" />
+          <figcaption>Personal logo</figcaption>
+        </figure>
+      </li>
+      <li class="reveal">
+        <figure>
+          <Image src={urban} alt="Urban Sounds logo, a white skyline and tower over an orange sun" widths={[640, 960, 1400]} sizes="(min-width: 54rem) 36rem, 100vw" />
+          <figcaption>Urban Sounds</figcaption>
+        </figure>
+      </li>
     </ul>
   </section>
 </BaseLayout>
@@ -71,7 +88,7 @@ const interests = [
     display: grid;
     gap: clamp(1.5rem, 4vw, 3rem);
     align-items: center;
-    padding-bottom: clamp(3rem, 7vw, 6rem);
+    padding-bottom: clamp(3rem, 7vw, 5rem);
   }
   .feature__text > * + * {
     margin-top: 1rem;
@@ -79,47 +96,75 @@ const interests = [
   .feature__text h2 {
     margin-top: 0.5rem;
   }
+  .feature__text > .tool {
+    margin-top: 0.4rem;
+    margin-bottom: 0;
+  }
 
-  .more-title {
-    font-size: var(--step-2);
-    margin-bottom: clamp(1.25rem, 3vw, 2rem);
-    padding-top: 1.25rem;
+  .band {
+    padding-top: clamp(2rem, 5vw, 3.5rem);
+    padding-bottom: clamp(2.5rem, 6vw, 4.5rem);
     border-top: 1px solid var(--rule);
   }
+  .band h2 {
+    margin-top: 0.35rem;
+  }
+  .tool {
+    margin-top: 0.4rem;
+    margin-bottom: clamp(1.25rem, 3vw, 2rem);
+    color: var(--ink-soft);
+    font-size: 0.875rem;
+  }
 
-  .grid {
+  .shots,
+  .marks {
     list-style: none;
     padding: 0;
+    margin: 0;
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(1.25rem, 3vw, 2rem) clamp(0.75rem, 2vw, 1.5rem);
-    align-items: start;
+    gap: clamp(1rem, 2.5vw, 1.5rem);
+    max-width: 40rem;
   }
-  .grid a,
-  .grid div {
-    display: grid;
-    gap: 0.3rem;
-    text-decoration: none;
+  figure {
+    margin: 0;
   }
-  .grid a:hover {
-    color: inherit;
-  }
-  .grid :global(.placeholder),
-  .grid :global(img) {
-    margin-bottom: 0.4rem;
-  }
-  .grid__title {
+  figcaption {
+    margin-top: 0.55rem;
     font-family: var(--font-serif);
     font-size: var(--step-1);
     line-height: 1.2;
   }
+  .shots img {
+    width: 100%;
+    height: auto;
+    display: block;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+  .shots__wide {
+    grid-column: 1 / -1;
+  }
+  .marks :global(img) {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .marks .mark {
+    width: min(9rem, 70%);
+  }
 
+  @media (min-width: 40rem) {
+    .shots {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
   @media (min-width: 54rem) {
     .feature {
       grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     }
-    .grid {
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+    .marks {
+      grid-template-columns: minmax(12rem, 0.7fr) minmax(0, 1.3fr);
+      align-items: end;
     }
   }
 </style>

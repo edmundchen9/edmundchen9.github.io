@@ -314,6 +314,16 @@ main:focus {
   margin-top: 1.5rem;
 }
 
+.page-header--quiet {
+  padding-block: clamp(3.25rem, 8vw, 6.75rem) clamp(2.75rem, 5vw, 4.5rem);
+}
+
+.page-header--quiet h1 {
+  font-size: clamp(1.3rem, 1.1rem + 0.65vw, 1.7rem);
+  font-style: italic;
+  font-weight: 450;
+}
+
 /* ==========================================================================
    Long-form text (case studies, about)
    ========================================================================== */

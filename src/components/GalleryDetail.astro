@@ -20,27 +20,29 @@ interface Props {
 }
 
 const { entry, plates, folio, position, total, prev, next, backHref, backLabel, columns = 2, view = 'grid' } = Astro.props;
-const { title, description, location, date, camera, lens, software } = entry.data;
+const { title, description, location, date, director, medium, camera, lens, software } = entry.data;
 
 const meta = [
   { label: 'Location', value: location },
   { label: 'Date', value: date },
+  { label: 'Director', value: director },
+  { label: 'Type', value: medium },
   { label: 'Camera', value: camera },
   { label: 'Lens', value: lens },
   { label: 'Software', value: software },
 ].filter((item) => item.value) as { label: string; value: string }[];
 ---
 
-<PageHeader title={title} folio={folio} folioRight={`${String(position).padStart(2, '0')} / ${String(total).padStart(2, '0')}`}>
+<PageHeader title={title} folio={folio} folioRight={`${String(position).padStart(2, '0')} / ${String(total).padStart(2, '0')}`} quiet={view === 'book'}>
   {description}
 </PageHeader>
 
-<div class="wrap">
+<div class:list={['wrap', { 'detail--book': view === 'book' }]}>
   {
     meta.length > 0 && (
       <dl class="meta">
         {meta.map((item) => (
-          <div>
+          <div class:list={{ 'meta__place': item.label === 'Location' }}>
             <dt class="caption">{item.label}</dt>
             <dd>{item.value}</dd>
           </div>
@@ -49,7 +51,7 @@ const meta = [
     )
   }
 
-  {view === 'book' ? <Book plates={plates} title={title} /> : <Gallery plates={plates} columns={columns} title={title} />}
+  {Astro.slots.has('default') ? <slot /> : view === 'book' ? <Book plates={plates} title={title} /> : <Gallery plates={plates} columns={columns} title={title} />}
 
   <nav class="pager" aria-label={`More from ${backLabel}`}>
     {
@@ -94,6 +96,14 @@ const meta = [
     margin: 0;
     font-size: 0.9375rem;
     line-height: 1.45;
+  }
+  .detail--book .meta {
+    margin-bottom: clamp(2.75rem, 6vw, 4.25rem);
+    padding-block: 1.6rem;
+  }
+  .detail--book .meta__place dd {
+    font-size: 0.8125rem;
+    font-style: italic;
   }
 
   .pager {
