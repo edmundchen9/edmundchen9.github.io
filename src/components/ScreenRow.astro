@@ -49,7 +49,8 @@ const resolved = await Promise.all(
               <Image
                 src={item.image}
                 alt={item.alt}
-                widths={[320, 480, 800]}
+                widths={[640, 960, 1280, 1600]}
+                quality={85}
                 sizes={sizes}
                 loading="lazy"
                 decoding="async"

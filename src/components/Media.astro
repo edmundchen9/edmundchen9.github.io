@@ -36,6 +36,29 @@ const {
 } = Astro.props;
 
 const image = given ?? (await resolveImage(src));
+
+/**
+ * object-fit: cover only shows part of a wide photo in a tall frame. The
+ * browser otherwise requests a file as wide as the layout slot, then the crop
+ * throws the extra pixels away. Scale the slot so a desktop screen still has
+ * enough pixels in the visible area; smaller viewports step down the same way.
+ */
+function slotForCrop(sizesValue: string, factor: number) {
+  if (factor <= 1.05) return sizesValue;
+  return sizesValue.replace(/(\d*\.?\d+)(px|vw|rem|em)/g, (match, amount, unit, offset) => {
+    const before = sizesValue.slice(0, offset);
+    const open = (before.match(/\(/g) || []).length;
+    const close = (before.match(/\)/g) || []).length;
+    if (open > close) return match;
+    return `${Math.round(Number(amount) * factor)}${unit}`;
+  });
+}
+
+const box = ratio?.split('/').map((part) => Number(part.trim()));
+const boxRatio = box && box.length === 2 && box[0] > 0 && box[1] > 0 ? box[0] / box[1] : undefined;
+const sourceRatio = image && image.height > 0 ? image.width / image.height : undefined;
+const cropFactor = boxRatio && sourceRatio ? Math.max(sourceRatio / boxRatio, 1) : 1;
+const resolvedSizes = slotForCrop(sizes, cropFactor);
 ---
 
 {
@@ -43,8 +66,9 @@ const image = given ?? (await resolveImage(src));
     <Image
       src={image}
       alt={alt ?? label}
-      widths={[480, 800, 1200, 1800]}
-      sizes={sizes}
+      widths={[640, 960, 1280, 1600, 2048, 2560]}
+      quality={85}
+      sizes={resolvedSizes}
       loading={loading}
       decoding="async"
       class={className}
