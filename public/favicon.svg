@@ -1,14 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg id="Layer_4" data-name="Layer 4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 167.7 141.12">
+<svg id="Layer_4" data-name="Layer 4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 181.62 171.06">
   <defs>
     <style>
       .cls-1 {
         fill: none;
-        stroke: #6b7e62;
+        stroke: #6b7e63;
         stroke-miterlimit: 10;
+        stroke-width: 22.86px;
       }
     </style>
   </defs>
-  <path class="cls-1" d="M147.25,35.74c-.02,1.76-1.46,3.18-3.22,3.18s-3.22-1.44-3.22-3.22c0-1.78,1.44-3.22,3.22-3.22"/>
-  <path class="cls-1" d="M144.6,33.04c0,3.27-1.92,5.92-4.29,5.92-.02,0-.04,0-.05,0"/>
+  <path class="cls-1" d="M170.19,85.99c-.5,40.24-33.27,72.71-73.63,72.71S22.93,125.73,22.93,85.06c0-40.67,32.97-73.63,73.63-73.63"/>
+  <path class="cls-1" d="M109.47,24.27c0,74.76-43.89,135.36-98.04,135.36-.41,0-.82,0-1.24-.01"/>
 </svg>
