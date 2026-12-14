@@ -1,0 +1,61 @@
+---
+interface Props {
+  src: string;
+  title?: string;
+  caption?: string;
+  /** CSS aspect-ratio. Height follows the column width. */
+  ratio?: string;
+  wide?: boolean;
+}
+
+const {
+  src,
+  title = 'Embedded frame',
+  caption,
+  ratio = '16 / 9',
+  wide = true,
+} = Astro.props;
+---
+
+<figure class:list={['embed', { 'embed--wide': wide }]} style={`--embed-ratio: ${ratio}`}>
+  <div class="embed__frame">
+    <iframe src={src} title={title} loading="lazy" allow="fullscreen" allowfullscreen></iframe>
+  </div>
+  {caption && <figcaption class="caption">{caption}</figcaption>}
+</figure>
+
+<style>
+  .embed {
+    margin-block: clamp(1.25rem, 3vw, 2rem);
+    width: 100%;
+  }
+  .embed--wide {
+    grid-column: wide;
+  }
+
+  .embed__frame {
+    position: relative;
+    width: 100%;
+    max-width: var(--study, 56rem);
+    aspect-ratio: var(--embed-ratio);
+    margin-inline: auto;
+    border: 1px solid var(--rule);
+    background: var(--paper-2);
+  }
+
+  .embed__frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .embed figcaption {
+    margin-top: 0.55rem;
+    width: 100%;
+    max-width: var(--study, 56rem);
+    margin-inline: auto;
+    text-align: left;
+  }
+</style>

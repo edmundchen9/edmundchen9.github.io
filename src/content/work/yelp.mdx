@@ -13,6 +13,81 @@ coverAlt: Redesigned Yelp homepage, business page and rewards screens
 ---
 
 import Figure from '../../components/Figure.astro';
+import FlipResearch from '../../components/FlipResearch.astro';
+import ScreenRow from '../../components/ScreenRow.astro';
+import FigmaEmbed from '../../components/FigmaEmbed.astro';
+
+export const wireframes = [
+  {
+    src: 'work/yelp-wire-home.png',
+    alt: 'Homepage wireframe with search, a write-your-first-review button and section placeholders',
+    label: 'Homepage',
+  },
+  {
+    src: 'work/yelp-wire-business.png',
+    alt: 'Business page wireframe with a photo header and dropdown tabs',
+    label: 'Business',
+  },
+  {
+    src: 'work/yelp-wire-review.jpg',
+    alt: 'Review wireframe with stars, text area and recent reviews',
+    label: 'Review',
+  },
+  {
+    src: 'work/yelp-wire-rewards.png',
+    alt: 'Deals and Rewards wireframe with offer tickets',
+    label: 'Rewards',
+  },
+];
+
+export const mockupsA = [
+  {
+    src: 'work/yelp-home.jpg',
+    alt: 'Redesigned homepage with search and activity grids',
+    label: 'Homepage',
+  },
+  {
+    src: 'work/yelp-business-menu.png',
+    alt: 'Business page on the Menu tab',
+    label: 'Menu',
+  },
+  {
+    src: 'work/yelp-business-hours.png',
+    alt: 'Business page on the Location and Hours tab',
+    label: 'Hours',
+  },
+  {
+    src: 'work/yelp-business-questions.png',
+    alt: 'Business page on the Community Questions tab',
+    label: 'Q&A',
+  },
+];
+
+export const mockupsB = [
+  {
+    src: 'work/yelp-business-reviews.png',
+    alt: 'Business page on the Reviews tab with keyword chips',
+    label: 'Reviews',
+  },
+  {
+    src: 'work/yelp-review.jpg',
+    alt: 'Review composer with photo upload and discount code',
+    label: 'Write review',
+  },
+  {
+    src: 'work/yelp-deals.jpg',
+    alt: 'Deals page with ticket-stub offers',
+    label: 'Deals',
+  },
+  {
+    src: 'work/yelp-deals-filtered.png',
+    alt: 'Deals page filtered to diners and sit-down restaurants',
+    label: 'Filtered deals',
+  },
+];
+
+export const figmaSrc =
+  'https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fproto%2FzR48T7ultsto4g4VSqNUbC%2FLaunch%253A-Yelp-Web-Redesign%3Fpage-id%3D0%253A1%26node-id%3D60-2%26starting-point-node-id%3D60%253A2%26scaling%3Dcontain%26mode%3Ddesign%26t%3DCOGoNVKnsKYBsMbh-1';
 
 ## Background
 
@@ -20,7 +95,13 @@ Two teammates and I were asked to redesign Yelp's desktop page to increase the n
 
 The problem statement: _how might we increase the number of monthly reviews given on the Yelp desktop app?_
 
-<Figure src="work/yelp-cover.png" alt="Redesigned Yelp homepage, business page and rewards screens" caption="Selected screens from the redesign." ratio="4 / 3" wide={false} />
+<Figure
+  src="work/yelp-banner.png"
+  alt="Collage of the Yelp redesign on a red field, showing the homepage, a thank-you screen, business reviews and deals tickets"
+  caption="Overview of the redesign."
+  ratio="2 / 1"
+  wide={false}
+/>
 
 ## Brainstorm and research
 
@@ -30,35 +111,65 @@ We ran 11 interviews: 6 indirect and 5 ethnographic (usability). Three things ca
 - People only consider reviewing after a really positive or negative experience, and would be more willing with an incentive.
 - Yelp is mostly used to explore new options through reviews and attached photos.
 
+<Figure
+  src="work/yelp-ethnographic.png"
+  alt="Three interview quotes about incentives, negative experiences driving reviews and crowded business pages"
+  caption="Quotes from ethnographic interviews."
+  ratio="16 / 9"
+  wide={false}
+/>
+
 **Persona and use case.** Hungry wants to find a new restaurant on Yelp. She picks one but struggles with the surplus of information. When she finally reaches the reviews, she has trouble finding recommendations because there are few buzzwords and few reviews with images. She has a good time at the restaurant, but it was uneventful and nothing nudges her to review. She closes Yelp and forgets about it until the next time she eats out.
 
 Her pain points: no incentive, backtracking isn't easy, and crowded pages with no tabs.
 
-<Figure label="User persona and journey map" caption="Persona and journey map." ratio="16 / 9" />
+<FlipResearch
+  frontSrc="work/yelp-persona.jpg"
+  frontAlt="Persona sheet for Hungry Hoo, a 23-year-old student in Northern Virginia"
+  backSrc="work/yelp-journey.jpg"
+  backAlt="Customer journey map for Hungry Hoo from search through dining without leaving a review"
+  frontCaption="Hungry Hoo, the primary persona."
+  backCaption="Journey map: she enjoys the meal and never returns to review."
+/>
 
 ## Proposed solution
 
 Consolidate the business page with dropdown menus to prevent needless scrolling, and add a shortcut to the reviews through a scrolling tab on the right. On top of that, a new feature: **Yelp Rewards**, where businesses can partner with Yelp by offering promos when users leave reviews.
 
-<Figure label="Flow chart" caption="User flow including Yelp Rewards." ratio="16 / 9" tone={1} />
+<Figure
+  src="work/yelp-flow.png"
+  alt="User flow diagram from the Yelp homepage through business pages, writing a review, claiming a reward and a thank-you screen"
+  caption="User flow including Yelp Rewards."
+  ratio="16 / 10"
+  wide={false}
+/>
 
 ## Wireframes
+
+<ScreenRow items={wireframes} caption="Low-fidelity wireframes across the core flows." />
 
 **Homepage.** Redesigned to direct attention to the "first review" button, which was barely noticeable. Quick links lead to recommended and trending restaurants nearby, to encourage return visits.
 
 **Business page.** The original had plenty of useful information, but not all of it needed to be shown at once. Dropdowns tidy the page while keeping everything available. The review count next to the business name is now clickable and takes users to the reviews, which the original didn't do. Review highlights and a "review" button sit on the right side of the page.
 
-**Deals and Rewards.** A new page to incentivize reviewing, featuring the best deals at local restaurants and businesses, what you earn by reviewing, and stats such as lifetime savings.
+**Write a review.** The form keeps the rating, the review and recent reviews in one view, and adds a code field so a business discount can be entered before posting.
 
-<Figure label="Wireframes: homepage, business page, rewards" caption="Wireframes." ratio="16 / 9" tone={2} />
+**Deals and Rewards.** A new page to incentivize reviewing, featuring the best deals at local restaurants and businesses, what you earn by reviewing, and stats such as lifetime savings.
 
 ## Mock-ups
 
-On the homepage, a "Write your first review!" button, uniform image dimensions, and more emphasis on nearby places, deals and businesses. On the business page, dropdown tabs for each topic and a sidebar with extra images and keywords, plus a recommended menu item shown alongside photos. On the Deals and Rewards page, ticket-stub icons with matching symbols and colour gradients, filter buttons across the top, and a thank-you screen with a ticket-stub reward when you finish a review.
+<ScreenRow items={mockupsA} />
 
-<Figure label="High-fidelity mock-ups" caption="Mock-ups." ratio="16 / 10" tone={3} />
+<ScreenRow items={mockupsB} caption="High-fidelity screens across homepage, business tabs, reviews and deals." />
 
-<Figure label="Interactive Figma prototype" caption="Figma prototype. Set to fit width for the best experience." ratio="16 / 10" />
+On the homepage, a "Write your first review!" button, uniform image dimensions, and more emphasis on nearby places, deals and businesses. On the business page, dropdown tabs for each topic and a sidebar with extra images and keywords, plus a recommended menu item shown alongside photos. The review screen keeps recent reviews beside the form, and adds a photo upload plus the discount-code field from the wireframe. On the Deals and Rewards page, ticket-stub icons with matching symbols and colour gradients, filter buttons across the top, and a thank-you screen with a ticket-stub reward when you finish a review.
+
+<FigmaEmbed
+  src={figmaSrc}
+  title="Yelp Web Redesign Figma prototype"
+  caption="Interactive prototype. The frame matches this column, and the prototype is set to fit inside it."
+  ratio="16 / 9"
+/>
 
 ## Reflection
 

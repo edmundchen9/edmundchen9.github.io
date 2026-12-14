@@ -1,0 +1,243 @@
+---
+import { Image } from 'astro:assets';
+import { resolveImage } from '../lib/images';
+
+interface Props {
+  frontSrc: string;
+  frontAlt: string;
+  backSrc: string;
+  backAlt: string;
+  /** Shown under the card when the front is visible. */
+  frontCaption?: string;
+  backCaption?: string;
+  wide?: boolean;
+}
+
+const {
+  frontSrc,
+  frontAlt,
+  backSrc,
+  backAlt,
+  frontCaption = 'Persona',
+  backCaption = 'Customer journey map',
+  wide = false,
+} = Astro.props;
+
+const front = await resolveImage(frontSrc);
+const back = await resolveImage(backSrc);
+/** The taller image sets the frame so neither face is cropped. */
+const frame =
+  front && back
+    ? front.width / front.height < back.width / back.height
+      ? front
+      : back
+    : (front ?? back);
+const frameRatio = frame ? `${frame.width} / ${frame.height}` : '16 / 10';
+const uid = `flip-${Math.random().toString(36).slice(2, 9)}`;
+---
+
+<figure class:list={['flip-research', { 'flip-research--wide': wide }]} data-flip-root={uid}>
+  <button type="button" class="flip-research__trigger" data-flip-trigger aria-pressed="false" aria-expanded="false">
+    <span class="flip-research__hint caption" data-flip-hint>Click to view journey map</span>
+    <span class="flip-research__face" aria-hidden="true">Persona</span>
+    <span class="visually-hidden" data-flip-announce>Showing persona. Activate to flip to the journey map.</span>
+    <span class="flip-research__scene">
+      <span class="flip-research__inner" data-flip-inner style={`aspect-ratio: ${frameRatio}`}>
+        <span class="flip-research__side flip-research__side--front">
+          {
+            front ? (
+              <Image
+                src={front}
+                alt=""
+                widths={[800, 1200, 1600]}
+                sizes="(min-width: 78rem) 56rem, 92vw"
+                loading="lazy"
+                decoding="async"
+                class="flip-research__img"
+              />
+            ) : (
+              <span class="flip-research__missing">Persona image missing</span>
+            )
+          }
+        </span>
+        <span class="flip-research__side flip-research__side--back">
+          {
+            back ? (
+              <Image
+                src={back}
+                alt=""
+                widths={[800, 1200, 1600]}
+                sizes="(min-width: 78rem) 56rem, 92vw"
+                loading="lazy"
+                decoding="async"
+                class="flip-research__img"
+              />
+            ) : (
+              <span class="flip-research__missing">Journey map missing</span>
+            )
+          }
+        </span>
+      </span>
+    </span>
+  </button>
+  <figcaption class="caption" data-flip-caption>{frontCaption}</figcaption>
+</figure>
+
+<script define:vars={{ uid, frontAlt, backAlt, frontCaption, backCaption }}>
+  const root = document.querySelector(`[data-flip-root="${uid}"]`);
+  if (root) {
+
+  const trigger = root.querySelector('[data-flip-trigger]');
+  const inner = root.querySelector('[data-flip-inner]');
+  const hint = root.querySelector('[data-flip-hint]');
+  const face = root.querySelector('.flip-research__face');
+  const caption = root.querySelector('[data-flip-caption]');
+  const announce = root.querySelector('[data-flip-announce]');
+  const frontImg = root.querySelector('.flip-research__side--front .flip-research__img');
+  const backImg = root.querySelector('.flip-research__side--back .flip-research__img');
+
+  if (frontImg) frontImg.alt = frontAlt;
+  if (backImg) backImg.alt = backAlt;
+
+  const setFlipped = (flipped) => {
+    inner?.classList.toggle('is-flipped', flipped);
+    trigger?.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+    trigger?.setAttribute('aria-expanded', flipped ? 'true' : 'false');
+    if (hint) hint.textContent = flipped ? 'Click to return to persona' : 'Click to view journey map';
+    if (face) face.textContent = flipped ? 'Journey map' : 'Persona';
+    if (caption) caption.textContent = flipped ? backCaption : frontCaption;
+    if (announce) {
+      announce.textContent = flipped
+        ? `Showing journey map. ${backAlt}`
+        : `Showing persona. ${frontAlt}`;
+    }
+  };
+
+  trigger?.addEventListener('click', () => {
+    const flipped = !inner?.classList.contains('is-flipped');
+    setFlipped(flipped);
+  });
+
+  trigger?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      trigger.click();
+    }
+  });
+  }
+</script>
+
+<style>
+  .flip-research {
+    margin-block: clamp(1.25rem, 3vw, 2rem);
+    width: 100%;
+    max-width: none;
+  }
+  .flip-research--wide {
+    grid-column: wide;
+    max-width: min(42rem, 100%);
+    margin-inline: auto;
+  }
+
+  .flip-research__trigger {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 1px solid var(--rule);
+    background: var(--paper-2);
+    cursor: pointer;
+    text-align: left;
+    position: relative;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .flip-research__trigger:hover {
+    border-color: color-mix(in srgb, var(--ink) 35%, var(--rule));
+    box-shadow: 0 4px 20px color-mix(in srgb, var(--ink) 8%, transparent);
+  }
+  .flip-research__trigger:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .flip-research__hint {
+    display: block;
+    padding: 0.5rem 0.75rem 0;
+    color: var(--accent);
+    font-weight: 500;
+  }
+  .flip-research__face {
+    position: absolute;
+    top: 0.45rem;
+    right: 0.75rem;
+    font-size: var(--step--1);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-soft);
+    pointer-events: none;
+  }
+
+  .flip-research__scene {
+    display: block;
+    perspective: 1200px;
+    padding: 0.5rem 0.75rem 0.75rem;
+  }
+  .flip-research__inner {
+    display: block;
+    position: relative;
+    width: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.55s ease;
+  }
+  .flip-research__inner.is-flipped {
+    transform: rotateY(180deg);
+  }
+
+  .flip-research__side {
+    display: block;
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  .flip-research__side--back {
+    transform: rotateY(180deg);
+  }
+
+  .flip-research__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  .flip-research__missing {
+    display: grid;
+    place-items: center;
+    min-height: 12rem;
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+  }
+
+  .flip-research figcaption {
+    margin-top: 0.55rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .flip-research__inner,
+    .flip-research__inner.is-flipped,
+    .flip-research__side--back {
+      transform: none;
+      transition: none;
+    }
+    .flip-research__side--back {
+      visibility: hidden;
+    }
+    .flip-research__inner.is-flipped .flip-research__side--front {
+      visibility: hidden;
+    }
+    .flip-research__inner.is-flipped .flip-research__side--back {
+      visibility: visible;
+    }
+  }
+</style>

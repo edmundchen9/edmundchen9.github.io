@@ -133,9 +133,34 @@ const meta = [
     grid-column: wide;
   }
 
+  /* Yelp’s screen row is the measure. Copy and figures sit in that same column. */
+  .case-body:has(:global(.screen-row)) {
+    --study: 56rem;
+    max-width: none;
+    grid-template-columns:
+      [wide-start] minmax(0, 1fr)
+      [text-start] minmax(0, var(--study))
+      [text-end] minmax(0, 1fr)
+      [wide-end];
+  }
+  .case-body:has(:global(.screen-row)) > :global(.screen-row),
+  .case-body:has(:global(.screen-row)) > :global(.embed),
+  .case-body:has(:global(.screen-row)) > :global(.flip-research),
+  .case-body:has(:global(.screen-row)) > :global(.figure),
+  .case-body:has(:global(.screen-row)) > :global(.figure--wide) {
+    grid-column: text;
+    width: 100%;
+    max-width: none;
+  }
+  .case-body:has(:global(.screen-row)) :global(figcaption) {
+    max-width: none;
+    text-align: left;
+  }
+
   @media (max-width: 54rem) {
     /* On small screens the text column simply fills the width. */
-    .case-body {
+    .case-body,
+    .case-body:has(:global(.screen-row)) {
       grid-template-columns: [wide-start text-start] minmax(0, 1fr) [text-end wide-end];
     }
   }

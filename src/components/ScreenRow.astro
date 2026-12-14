@@ -1,0 +1,130 @@
+---
+import { Image } from 'astro:assets';
+import { resolveImage } from '../lib/images';
+import Placeholder from './Placeholder.astro';
+
+export interface ScreenRowItem {
+  src?: string;
+  alt: string;
+  label?: string;
+}
+
+interface Props {
+  items: ScreenRowItem[];
+  caption?: string;
+  /** Columns in the row. Four items at 4 is one row; four items at 2 is a 2×2. */
+  columns?: number;
+  /** Max height for each screen thumbnail. */
+  maxHeight?: string;
+  wide?: boolean;
+}
+
+const { items, caption, columns = 4, maxHeight = '13.5rem', wide = true } = Astro.props;
+const sizes =
+  columns <= 2
+    ? '(min-width: 78rem) 26rem, 46vw'
+    : columns === 3
+      ? '(min-width: 78rem) 18rem, 30vw'
+      : '(min-width: 54rem) 14vw, 22vw';
+
+const resolved = await Promise.all(
+  items.map(async (item) => ({
+    ...item,
+    image: item.src ? await resolveImage(item.src) : undefined,
+  })),
+);
+---
+
+<figure
+  class:list={['screen-row', { 'screen-row--wide': wide }]}
+  style={`--cols: ${columns}; --screen-max-h: ${maxHeight}`}
+>
+  <div class="screen-row__grid" role="list">
+    {
+      resolved.map((item) => (
+        <div class="screen-row__cell" role="listitem">
+          {item.label && <span class="screen-row__label caption">{item.label}</span>}
+          <div class="screen-row__frame">
+            {item.image ? (
+              <Image
+                src={item.image}
+                alt={item.alt}
+                widths={[320, 480, 800]}
+                sizes={sizes}
+                loading="lazy"
+                decoding="async"
+                class="screen-row__img"
+              />
+            ) : (
+              <Placeholder ratio="9 / 16" label={item.label ?? item.alt} tone={1} />
+            )}
+          </div>
+        </div>
+      ))
+    }
+  </div>
+  {caption && <figcaption class="caption">{caption}</figcaption>}
+</figure>
+
+<style>
+  .screen-row {
+    margin-block: clamp(1rem, 2.5vw, 1.75rem);
+  }
+  .screen-row--wide {
+    grid-column: wide;
+  }
+
+  .screen-row__grid {
+    display: grid;
+    grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
+    gap: clamp(0.5rem, 1.5vw, 0.85rem);
+    width: 100%;
+    max-width: var(--study, 56rem);
+    margin-inline: auto;
+  }
+
+  .screen-row__cell {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    min-width: 0;
+  }
+
+  .screen-row__label {
+    text-align: center;
+    color: var(--ink-soft);
+    line-height: 1.2;
+  }
+
+  .screen-row__frame {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(var(--screen-max-h) + 0.5rem);
+    padding: 0.35rem;
+    background: color-mix(in srgb, var(--ink) 5%, var(--paper));
+    border: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+  }
+
+  .screen-row__img {
+    width: 100%;
+    height: auto;
+    max-height: var(--screen-max-h);
+    object-fit: contain;
+    margin-inline: auto;
+  }
+
+  .screen-row figcaption {
+    margin-top: 0.55rem;
+    width: 100%;
+    max-width: var(--study, 56rem);
+    margin-inline: auto;
+    text-align: left;
+  }
+
+  @media (max-width: 40rem) {
+    .screen-row__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

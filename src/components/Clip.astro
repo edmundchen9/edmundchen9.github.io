@@ -1,0 +1,28 @@
+---
+interface Props {
+  src: string;
+  caption?: string;
+}
+
+const { src, caption } = Astro.props;
+---
+
+<figure class="clip">
+  <video src={src} controls playsinline preload="metadata" muted loop></video>
+  {caption && <figcaption class="caption">{caption}</figcaption>}
+</figure>
+
+<style>
+  .clip {
+    margin-block: clamp(1.25rem, 3vw, 2rem);
+    width: 100%;
+  }
+  video {
+    width: 100%;
+    height: auto;
+    background: #1c1a17;
+  }
+  figcaption {
+    margin-top: 0.55rem;
+  }
+</style>

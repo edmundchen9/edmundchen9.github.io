@@ -13,12 +13,51 @@ coverAlt: PartsASIST redesigned home and Quick Order screens
 ---
 
 import Figure from '../../components/Figure.astro';
+import ScreenRow from '../../components/ScreenRow.astro';
+import Clip from '../../components/Clip.astro';
+import FigmaEmbed from '../../components/FigmaEmbed.astro';
+
+export const before = [
+  {
+    src: 'work/partsasist-home.jpg',
+    alt: "Original Bergey's PartsASIST home with Genuine, All-Makes, Special Offers, and Local Catalog, plus Quick Order and catalog banners",
+    label: 'Home',
+  },
+  {
+    src: 'work/partsasist-catalog.jpg',
+    alt: 'Original genuine catalog for coolant pipes and hoses, with an exploded diagram, a long filter sidebar, and an add-to-cart list',
+    label: 'Catalog',
+  },
+  {
+    src: 'work/partsasist-quick-order.jpg',
+    alt: 'Original Quick Order form with part number, quantity, and note fields, and buttons to clear, add to cart, or save a custom list',
+    label: 'Quick Order',
+  },
+  {
+    src: 'work/partsasist-fleet.jpg',
+    alt: 'My Fleet list of Mack trucks grouped by model and year, with VIN, unit name, and a star to favorite a truck',
+    label: 'My Fleet',
+  },
+];
+
+export const headers = [
+  {
+    src: 'work/partsasist-header.jpg',
+    alt: 'Redesigned PartsASIST header, compact mobile header, footer, and phone menus, with an orange Quick Order button',
+    label: 'PartsASIST',
+  },
+  {
+    src: 'work/partsasist-header-volvo.jpg',
+    alt: 'The same header, footer, and phone menus using the Volvo wordmark instead of the PartsASIST mark',
+    label: 'Volvo mark',
+  },
+];
 
 ## Background
 
 During my internship at Volvo I took on a variety of design projects. The primary one was a visual overhaul of PartsASIST, a B2B e-commerce site that connects dealers and dealerships to automotive parts at an affordable price. I was offered an extension past the summer, which made my time on the project a year long.
 
-<Figure label="PartsASIST, before and after" caption="Original design (left) and redesigned layout (right)." ratio="16 / 9" />
+<ScreenRow columns={2} items={before} caption="The original home, genuine catalog, Quick Order, and My Fleet." />
 
 ## Key takeaways
 
@@ -34,15 +73,24 @@ During my internship at Volvo I took on a variety of design projects. The primar
 
 **Modernize and improve speed.** Update layouts so they're easier to follow and register on. Load entries in set amounts rather than continuously to improve page speed. Avoid overly complicated animation, since many users may not have ready access to high-speed data or Wi-Fi.
 
-**Make Quick Order effortless.** Since it accounts for roughly 91% of sales, the call to action must be unobstructed and not buried under layers of clicks. It needs to feel familiar to returning users and be error tolerant for new ones.
+<Clip src="/work/partsasist-loading.mp4" caption="Loading state. The motion stays short because many users are not on fast connections." />
 
-<Figure label="Quick Order flow" caption="Quick Order, redesigned." ratio="16 / 10" tone={1} />
+**Make Quick Order effortless.** Since it accounts for roughly 91% of sales, the call to action must be unobstructed and not buried under layers of clicks. It needs to feel familiar to returning users and be error tolerant for new ones. The live site still leads with Quick Order for price and availability, a schematic catalog for Volvo and Mack, and My Fleet for VIN and unit lookup.
+
+<Figure src="work/partsasist-redesign.jpg" alt="Redesigned PartsASIST screens: genuine catalog with a diagram and cart, a home with product photography, a Quick Order sheet with import and pricing, and a fleet parts table" caption="Redesigned catalog, home, Quick Order, and fleet tools." ratio="1024 / 865" wide={false} />
+
+<ScreenRow columns={2} items={headers} caption="Navigation for desktop and phone, in the PartsASIST mark and the Volvo wordmark. Quick Order stays in the bar." />
 
 ## Stakeholder meetings
 
 I worked closely with the product owner of PartsASIST, Eric Davila, to understand stakeholder needs, test the feasibility of expectations, and negotiate the compromises needed to produce designs that served the product.
 
-<Figure label="Stakeholder review or workshop artifact" caption="Working session material." ratio="16 / 9" tone={2} />
+<FigmaEmbed
+  src="https://drive.google.com/file/d/1VLJXo7_o3sdxDbUrR5b1tOqFHysn404b/preview"
+  title="PartsASIST proposed UI changes"
+  caption="Proposed UI changes, the deck shared with stakeholders."
+  ratio="16 / 9"
+/>
 
 ## Conclusion
 
