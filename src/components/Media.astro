@@ -18,6 +18,8 @@ interface Props {
   sizes?: string;
   loading?: 'lazy' | 'eager';
   class?: string;
+  /** Where the crop anchors, e.g. "58% center". */
+  position?: string;
 }
 
 const {
@@ -30,6 +32,7 @@ const {
   sizes = '(min-width: 78rem) 1100px, 100vw',
   loading = 'lazy',
   class: className,
+  position = 'center',
 } = Astro.props;
 
 const image = given ?? (await resolveImage(src));
@@ -45,7 +48,7 @@ const image = given ?? (await resolveImage(src));
       loading={loading}
       decoding="async"
       class={className}
-      style={ratio ? `aspect-ratio:${ratio.replace('/', ' / ')};width:100%;object-fit:cover` : undefined}
+      style={ratio ? `aspect-ratio:${ratio.replace('/', ' / ')};width:100%;object-fit:cover;object-position:${position}` : undefined}
     />
   ) : (
     <Placeholder ratio={ratio ?? '4 / 3'} label={label} tone={tone} />
