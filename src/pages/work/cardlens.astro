@@ -1,6 +1,11 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
+import { resolveImage } from '../../lib/images';
+
+const prompt = await resolveImage('work/cardlens-prompt.png');
+const scan = await resolveImage('work/cardlens-scan.jpg');
 
 const stack = ['Python', 'Chrome extension', 'OCR', 'REST APIs'];
 ---
@@ -32,11 +37,47 @@ const stack = ['Python', 'Chrome extension', 'OCR', 'REST APIs'];
       </ul>
     </section>
 
-    <ul class="work prose">
-      <li>Built a Chrome extension and local Python service to capture and identify Pokémon card prices from live Whatnot streams on demand using OCR.</li>
-      <li>Developed a draggable overlay UI with a custom bounding box and condition breakdowns to display real-time market pricing via REST APIs.</li>
-      <li>Added fuzzy matching across about 1,000 card names to resolve text from blurry live-stream footage.</li>
-    </ul>
+    <div class="shots">
+      <figure class="shot shot--prompt">
+        {
+          prompt && (
+            <Image
+              src={prompt}
+              alt="Whatnot Price Checker in scan mode. Scanner is selected, and the panel reads: Press W to capture the stream and scan the card."
+              widths={[480, 622]}
+              quality={86}
+              sizes="(min-width: 54rem) 23rem, 100vw"
+              loading="lazy"
+              decoding="async"
+            />
+          )
+        }
+        <figcaption class="caption">Press W to scan the card.</figcaption>
+      </figure>
+
+      <ul class="work prose">
+        <li>Built a Chrome extension and local Python service to capture and identify Pokémon card prices from live Whatnot streams on demand using OCR.</li>
+        <li>Developed a draggable overlay UI with a custom bounding box and condition breakdowns to display real-time market pricing via JustTCG's REST APIs.</li>
+        <li>Added fuzzy matching across about 1,000 card names to resolve text from blurry live-stream footage.</li>
+      </ul>
+
+      <figure class="shot shot--scan">
+        {
+          scan && (
+            <Image
+              src={scan}
+              alt="Whatnot Price Checker beside a live Whatnot stream. The panel shows Charmander, Base Set 2, Common, Near Mint at $2.27, with LP, MP, HP, and DM prices and a View on TCGPlayer button. A hand holds the Charmander card on stream."
+              widths={[640, 960, 1024]}
+              quality={86}
+              sizes="(min-width: 54rem) 46rem, 100vw"
+              loading="lazy"
+              decoding="async"
+            />
+          )
+        }
+        <figcaption class="caption">Charmander priced from the live stream, with condition breakdowns.</figcaption>
+      </figure>
+    </div>
 
     <p class="back"><a class="link-arrow" href="/work/">Back to work</a></p>
   </div>
@@ -87,11 +128,56 @@ const stack = ['Python', 'Chrome extension', 'OCR', 'REST APIs'];
     background: var(--paper);
   }
 
+  .shots {
+    display: grid;
+    gap: clamp(1.5rem, 3vw, 2rem);
+    margin-bottom: clamp(2rem, 5vw, 3rem);
+  }
+  .shot {
+    margin: 0;
+  }
+  .shot :global(img) {
+    width: 100%;
+    height: auto;
+  }
+  .shot figcaption {
+    margin-top: 0.55rem;
+  }
+  .shot--prompt {
+    max-width: 28rem;
+  }
   .work {
-    max-width: var(--measure);
     display: grid;
     gap: 0.85rem;
     padding-left: 1.15rem;
+    margin: 0;
+  }
+
+  @media (max-width: 53.99rem) {
+    .shot--scan {
+      order: -1;
+    }
+  }
+
+  @media (min-width: 54rem) {
+    .shots {
+      grid-template-columns: minmax(18rem, 30rem) minmax(0, 1fr);
+      column-gap: clamp(1.5rem, 3vw, 2.25rem);
+      align-items: start;
+    }
+    .shot--prompt {
+      grid-column: 1;
+      grid-row: 1;
+      max-width: none;
+    }
+    .work {
+      grid-column: 1;
+      grid-row: 2;
+    }
+    .shot--scan {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+    }
   }
   .back {
     max-width: var(--measure);
