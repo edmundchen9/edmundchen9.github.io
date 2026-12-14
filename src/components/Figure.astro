@@ -11,12 +11,14 @@ interface Props {
   /** Let the figure break out of the text column. */
   wide?: boolean;
   tone?: number;
+  /** Cap the figure width, useful for a small mark. */
+  maxWidth?: string;
 }
 
-const { src, alt, caption, label = 'Screens', ratio = '16 / 10', wide = true, tone = 0 } = Astro.props;
+const { src, alt, caption, label = 'Screens', ratio = '16 / 10', wide = true, tone = 0, maxWidth } = Astro.props;
 ---
 
-<figure class:list={['figure', { 'figure--wide': wide }]}>
+<figure class:list={['figure', { 'figure--wide': wide }]} style={maxWidth ? `max-width: ${maxWidth}` : undefined}>
   <Media src={src} alt={alt} label={label} ratio={ratio} tone={tone} sizes="(min-width: 78rem) 1100px, 100vw" />
   {caption && <figcaption class="caption">{caption}</figcaption>}
 </figure>

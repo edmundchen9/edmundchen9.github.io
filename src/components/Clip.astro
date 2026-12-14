@@ -15,7 +15,9 @@ const { src, caption } = Astro.props;
 <style>
   .clip {
     margin-block: clamp(1.25rem, 3vw, 2rem);
-    width: 100%;
+    margin-inline: auto;
+    justify-self: center;
+    width: min(22rem, 100%);
   }
   video {
     width: 100%;

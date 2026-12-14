@@ -32,7 +32,7 @@ const featured = (await getCollection('work'))
   <section class="section wrap" id="work" aria-labelledby="work-h">
     <div class="section-head">
       <h2 id="work-h">Selected work</h2>
-      <a class="link-arrow" href="/work/">All case studies</a>
+      <a class="link-arrow" href="/work/">All work</a>
     </div>
     <ol class="work-list">
       {featured.map((entry, i) => <WorkRow entry={entry} index={i} />)}
@@ -44,7 +44,7 @@ const featured = (await getCollection('work'))
       <h2 id="exp-h">Experience</h2>
       <a class="link-arrow" href="/resume/">Resume</a>
     </div>
-    <ExperienceList items={experience} />
+    <ExperienceList items={experience} logos />
   </section>
 
   <section class="section wrap beyond" aria-labelledby="beyond-h">
@@ -60,14 +60,14 @@ const featured = (await getCollection('work'))
     <ul class="beyond__tiles">
       <li class="reveal">
         <a href="/photography/">
-          <Media src="home/photography.jpg" alt="" label="Photography" ratio="4 / 5" tone={2} sizes="(min-width: 54rem) 400px, 50vw" />
+          <Media src="home/photography.png" alt="A night street in Japan, neon signs overhead and people walking away down the lane" label="Photography" ratio="4 / 5" tone={2} sizes="(min-width: 54rem) 400px, 50vw" />
           <span class="beyond__label">Photography</span>
           <span class="caption">Japan, Charlottesville and the in-between</span>
         </a>
       </li>
       <li class="reveal">
         <a href="/fashion/">
-          <Media src="home/fashion.jpg" alt="" label="Fashion" ratio="4 / 5" tone={1} sizes="(min-width: 54rem) 400px, 50vw" />
+          <Media src="home/fashion.png" alt="Edmund Chen seated on a stool in a camel coat, brown sweater, and white trousers" label="Fashion" ratio="4 / 5" position="center 28%" tone={1} sizes="(min-width: 54rem) 400px, 50vw" />
           <span class="beyond__label">Fashion</span>
           <span class="caption">Editorial and commercial modelling</span>
         </a>

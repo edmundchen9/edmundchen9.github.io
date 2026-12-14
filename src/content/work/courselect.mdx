@@ -17,12 +17,32 @@ links:
 ---
 
 import Figure from '../../components/Figure.astro';
+import ScreenRow from '../../components/ScreenRow.astro';
+
+export const search = [
+  {
+    src: 'work/courselect-ui-1.jpg',
+    alt: 'Course search with empty filters beside results for APMA 1090 and a shopping cart',
+  },
+  {
+    src: 'work/courselect-ui-2.jpg',
+    alt: 'Course search filtered to APMA, with Single Variable Calculus I and an add-to-cart list',
+  },
+];
 
 ## Background
 
 In UVA's CS 3240 (Advanced Software Development), my group was assigned a semester-long project to redesign LousList, the most popular UVA class schedule site. As UX designer and main frontend developer, I was responsible for creating a brand identity for the site, running and consolidating research, making the interface accessible and sleek, and connecting it safely to the backend.
 
-<Figure label="CourSelect, home and search" caption="The CourSelect interface." ratio="16 / 10" />
+<Figure
+  src="work/courselect_cover.jpg"
+  alt="CourSelect homepage in a browser: Welcome to CourSelect, Pick Your Perfect Class in Business, and a graduation cap"
+  caption="The CourSelect interface."
+  ratio="4500 / 2700"
+  wide={false}
+/>
+
+<ScreenRow columns={2} items={search} caption="Course search." maxHeight="16rem" wide={false} />
 
 ## Research methods
 
@@ -42,9 +62,30 @@ Students also pointed to things in SIS they wanted in LousList, such as schedule
 
 The frontend was responsive but had errors. Stylistic changes like night mode flickered at times. The key design feedback was that colour identity matters, but more colours isn't always better.
 
-<Figure src="work/courselect_beta.jpg" alt="Beta testing script for CourSelect covering account creation, dark mode, class search, the course catalog, My Schedule, and friends" caption="The script sent to beta testers. They worked through it on their own and noted what broke." ratio="1024 / 798" wide={false} />
+<Figure
+  src="work/courselect-test.jpg"
+  alt="Beta testing script covering account creation, dark mode, class search, the course catalog, My Schedule, and friends"
+  caption="The script sent to beta testers. They worked through it on their own and noted what broke."
+  ratio="1024 / 798"
+  wide={false}
+/>
 
-<Figure label="Brand identity and colour" caption="Brand identity for CourSelect." ratio="16 / 9" tone={2} />
+<Figure
+  src="work/courselect-brand.png"
+  alt="Name brainstorm for CourSelect next to the color identity, orange #F49B69 and blue #33658A"
+  caption="Brand identity."
+  ratio="945 / 374"
+  wide={false}
+/>
+
+<Figure
+  src="work/courselect-logo.png"
+  alt="CourSelect logo, an orange arc over a blue arc"
+  caption="Logo."
+  ratio="109 / 150"
+  wide={false}
+  maxWidth="7rem"
+/>
 
 _Note: many pages are no longer displayable or functional, because the databases and authentication we used were shut down after the semester. Unfortunately, I can't share much of the live product._
 

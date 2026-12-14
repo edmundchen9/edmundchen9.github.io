@@ -4,27 +4,177 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import WorkRow from '../../components/WorkRow.astro';
 
-const entries = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+const studies = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+
+const software = [
+  {
+    href: '/work/aderas/',
+    title: 'Aderas',
+    summary: 'Full-stack features for identity verification, an AI reporting platform, and cloud deployments.',
+    meta: 'Jr Full-Stack Developer · 2025 – Present',
+  },
+  {
+    href: '/work/cardlens/',
+    title: 'CardLens',
+    summary: 'A Chrome extension and local Python service that prices Pokémon cards from live Whatnot streams.',
+    meta: 'Personal project · March 2026 – July 2026',
+  },
+];
 ---
 
 <BaseLayout
   title="Work"
-  description="Case studies in UX, product design and full-stack development by Edmund Chen: HeyTaco, Volvo PartsASIST, CourSelect, ATI and Yelp."
+  description="Case studies and software development by Edmund Chen: HeyTaco, Volvo PartsASIST, CourSelect, ATI, Yelp, Aderas, and CardLens."
 >
-  <PageHeader title="Case studies" folio="Index" folioRight={`${entries.length} projects`}>
-    Design and development work, from class projects to shipped product. Each one covers the problem, the process and what I'd do differently.
+  <PageHeader title="Work" folio="Index" folioRight={`${studies.length + software.length} projects`}>
+    Case studies from class and client work, and software I have shipped on the job and on my own.
   </PageHeader>
 
-  <section class="wrap" aria-label="Case studies">
+  <details class="wrap group" open>
+    <summary>
+      <h2 id="studies-h">Case studies</h2>
+      <span class="group__mark" aria-hidden="true"></span>
+    </summary>
     <ol class="work-list">
-      {entries.map((entry, i) => <WorkRow entry={entry} index={i} />)}
+      {studies.map((entry, i) => <WorkRow entry={entry} index={i} />)}
     </ol>
-  </section>
+  </details>
+
+  <details class="wrap group" open>
+    <summary>
+      <h2 id="software-h">Software development</h2>
+      <span class="group__mark" aria-hidden="true"></span>
+    </summary>
+    <ol class="software">
+      {
+        software.map((item, i) => (
+          <li class="software__item reveal">
+            <a href={item.href}>
+              <span class="caption">{String(i + 1).padStart(2, '0')}</span>
+              <span class="software__text">
+                <span class="software__title">{item.title}</span>
+                <span class="software__summary">{item.summary}</span>
+                <span class="caption">{item.meta}</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </details>
 </BaseLayout>
 
 <style>
-  .work-list {
+  .group + .group {
+    margin-top: clamp(2.5rem, 6vw, 4rem);
+  }
+  .group summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    list-style: none;
+    cursor: pointer;
+    margin-bottom: clamp(1.25rem, 3vw, 2rem);
+  }
+  .group summary::-webkit-details-marker {
+    display: none;
+  }
+  .group summary::marker {
+    content: '';
+  }
+  .group summary:focus {
+    outline: none;
+  }
+  .group summary:focus-visible h2 {
+    outline: 1px solid currentColor;
+    outline-offset: 0.3rem;
+  }
+  .group h2 {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition: background-size 0.3s ease;
+  }
+  .group summary:hover h2 {
+    background-size: 100% 1px;
+  }
+  .group__mark {
+    position: relative;
+    width: 0.85rem;
+    height: 0.85rem;
+    flex: none;
+  }
+  .group__mark::before,
+  .group__mark::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    background: currentColor;
+    transform: translate(-50%, -50%);
+  }
+  .group__mark::before {
+    width: 0.85rem;
+    height: 1px;
+  }
+  .group__mark::after {
+    width: 1px;
+    height: 0.85rem;
+  }
+  .group[open] .group__mark::after {
+    display: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .group h2 {
+      transition: none;
+    }
+  }
+  .work-list,
+  .software {
     padding: 0;
     margin: 0;
+    list-style: none;
+  }
+
+  .software__item {
+    border-top: 1px solid var(--rule);
+  }
+  .software__item:last-child {
+    border-bottom: 1px solid var(--rule);
+  }
+  .software__item a {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    gap: 0.75rem 1rem;
+    padding-block: clamp(1.25rem, 3vw, 1.75rem);
+    text-decoration: none;
+    align-items: start;
+  }
+  .software__item a:hover {
+    color: inherit;
+  }
+  .software__text {
+    display: grid;
+    gap: 0.4rem;
+  }
+  .software__title {
+    font-family: var(--font-serif);
+    font-size: var(--step-2);
+    line-height: 1.1;
+    justify-self: start;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition: background-size 0.3s ease;
+  }
+  .software__item a:hover .software__title {
+    background-size: 100% 1px;
+  }
+  .software__summary {
+    max-width: 34em;
+    color: var(--ink-soft);
+  }
+  @media (min-width: 54rem) {
+    .software__item a {
+      grid-template-columns: 3.5rem 1fr;
+      gap: 2rem;
+    }
   }
 </style>

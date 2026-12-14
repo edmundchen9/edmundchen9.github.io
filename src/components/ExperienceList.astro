@@ -1,18 +1,29 @@
 ---
 import type { Experience } from '../data/experience';
+import { resolveImage } from '../lib/images';
+
 interface Props {
   items: Experience[];
+  /** Show the mark beside each company name. */
+  logos?: boolean;
 }
-const { items } = Astro.props;
+const { items, logos = false } = Astro.props;
+const rows = await Promise.all(
+  items.map(async (item) => ({
+    ...item,
+    image: logos && item.logo ? await resolveImage(item.logo) : undefined,
+  })),
+);
 ---
 
 <ul class="experience">
   {
-    items.map((item) => (
+    rows.map((item) => (
       <li class="experience__item">
         <span class="experience__dates caption">{item.dates}</span>
         <span class="experience__main">
           <span class="experience__company">
+            {item.image && <img class="experience__logo" src={item.image.src} alt="" width={item.image.width} height={item.image.height} />}
             {item.caseStudy ? <a href={`/work/${item.caseStudy}/`}>{item.company}</a> : item.company}
           </span>
           {item.role && <span class="experience__role">{item.role}</span>}
@@ -40,13 +51,22 @@ const { items } = Astro.props;
   .experience__main {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
+    align-items: center;
     gap: 0.25rem 0.9rem;
   }
   .experience__company {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
     font-family: var(--font-serif);
     font-size: var(--step-1);
     line-height: 1.2;
+  }
+  .experience__logo {
+    width: 1.65rem;
+    height: 1.65rem;
+    object-fit: contain;
+    flex: none;
   }
   .experience__role {
     color: var(--ink-soft);
@@ -55,7 +75,7 @@ const { items } = Astro.props;
   @media (min-width: 40rem) {
     .experience__item {
       grid-template-columns: 13rem 1fr;
-      align-items: baseline;
+      align-items: center;
     }
   }
 </style>
